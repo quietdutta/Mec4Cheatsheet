@@ -1,0 +1,104 @@
+% ============================================================
+\section{Mathematical Foundations}
+% ============================================================
+\begin{sectionbox}
+\subsection{Sine, Cosine:}
+\begin{tablebox}{c|c|c|c|c|c|c|c|c}
+$x$      & $0$ & $\tfrac{\pi}{6}$ & $\tfrac{\pi}{4}$ & $\tfrac{\pi}{3}$ & $\tfrac{1}{2}\pi$ & $\pi$ & $\tfrac{3}{2}\pi$ & $2\pi$ \\ \hline
+$\varphi$& $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $180^\circ$ & $270^\circ$ & $360^\circ$ \\ \hline
+$\sin$   & $0$ & $\tfrac{1}{2}$ & $\tfrac{1}{\sqrt{2}}$ & $\tfrac{\sqrt{3}}{2}$ & $1$ & $0$ & $-1$ & $0$ \\
+$\cos$   & $1$ & $\tfrac{\sqrt{3}}{2}$ & $\tfrac{1}{\sqrt{2}}$ & $\tfrac{1}{2}$ & $0$ & $-1$ & $0$ & $1$ \\
+$\tan$   & $0$ & $\tfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ & $\pm\infty$ & $0$ & $\mp\infty$ & $0$ \\
+\end{tablebox}
+\hfill \\[-1.5em]
+
+\begin{tablebox}{@{}p{0.45\columnwidth}@{\hspace{0.010\columnwidth}}p{0.52\columnwidth}@{}}
+\begin{tabular}[t]{@{}l@{}}
+Addition Theorems\\[2pt]
+$\displaystyle \sin(2x)=2\sin x \cos x$\\
+$\displaystyle \cos(2x)=2\cos^2 x-1$\\
+$\displaystyle \sin^2(x) + \cos^2(x) = 1$\\
+\end{tabular}
+&
+\begin{tabular}[t]{@{}l@{}}
+Small angle approx.\\[2pt]
+$\sin\alpha\approx\alpha$, $\cos\alpha\approx 1$, $\tan\alpha\approx\alpha$\\[4pt]
+$\cos\alpha\approx 1-\tfrac{\alpha^2}{2}$ (higher order)\\[4pt]
+$\arctan\!\left(\tfrac{y}{x}\right)$: quadrant care!
+\end{tabular} \\
+$\displaystyle \sin(x\!\pm\! y)=\sin x \cos y \pm \cos x \sin y$\\
+$\displaystyle \cos(x\!\pm\! y)=\cos x \cos y \mp \sin x \sin y$
+\end{tablebox}
+\end{sectionbox}
+
+\begin{sectionbox}
+
+\subsection{Integrals / Derivatives}
+
+Product Rule: $(u \cdot v)' = u' \cdot v + u \cdot v'$
+
+Quotient Rule: $\left(\tfrac{u}{v}\right)' = \tfrac{u'v - uv'}{v^2}$
+
+Chain Rule: $(y(x(t)))' = \tfrac{dy}{dt} = \tfrac{dy}{dx} \cdot \tfrac{dx}{dt} = y'(x(t)) \cdot x'(t)$
+
+Integration by Parts: $\int u w' = uw - \int u'w$
+
+Substitution: $\int f(\underbrace{g(x)}_{t})\, \underbrace{g'(x)\diff x}_{\diff t} = \int f(t)\diff t$
+
+
+\begin{tablebox}{lll}
+$F(x) = \int f(x)\diff x$ & $f(x)$ & $f'(x)$ \\\hline
+$\tfrac{1}{n+1}x^{n+1}$ & $x^n$ & $nx^{n-1}$ \\
+$\tfrac{x^{1-n}}{1-n}$ & $\tfrac{1}{x^n}$ & $\tfrac{-n}{x^{n+1}}$ \\
+$\tfrac{2\sqrt{ax^3}}{3}$ & $\sqrt{ax}$ & $\tfrac{a}{2\sqrt{ax}}$ \\
+$x\ln(ax) - x$ & $\ln(ax)$ & $\tfrac{a}{x}$ \\
+$\tfrac{1}{a^2}e^{ax}(ax-1)$ & $x\cdot e^{ax}$ & $e^{ax}(ax+1)$ \\
+$\tfrac{a^x}{\ln(a)}$ & $a^x$ & $a^x\ln(a)$ \\
+$2\sqrt{x}$ & $\tfrac{1}{\sqrt{x}}$ & $-\tfrac{1}{2}x^{-3/2}$ \\
+$-\cos(x)$ & $\sin(x)$ & $\cos(x)$ \\
+$\sin(x)$ & $\cos(x)$ & $-\sin(x)$ \\
+$-\ln|\cos(x)|$ & $\tan(x)$ & $\tfrac{1}{\cos^2(x)}$ \\
+\end{tablebox}
+\hfill \\[-1.5em]
+\begin{tablebox}{ll}
+$\int \tfrac{1}{\sqrt{at+b}} = \diff t = \tfrac{2\sqrt{at+b}}{a}$ & $\int te^{at} \diff t = \tfrac{(at-1)}{a^2}e^{at}$ \\
+$\int t^2 e^{at} \diff t = \tfrac{(at-1)^2+1}{a^3}e^{at}$ & $\int xe^{ax^2} \diff x = \tfrac{e^{ax^2}}{2a}$ \\
+\end{tablebox}
+\end{sectionbox}
+
+
+\begin{sectionbox}
+
+\subsection{Vector Calculus}
+
+$\vec{a}\times\vec{b} =
+\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix}\times
+\begin{pmatrix}b_1\\b_2\\b_3\end{pmatrix} =
+\begin{pmatrix}a_2 b_3 - a_3 b_2\\a_3 b_1 - a_1 b_3\\a_1 b_2 - a_2 b_1\end{pmatrix}$
+
+\textbf{Matrix Multiplication:} Row $a_{ij}\cdot$ Column $b_{ij} = c_{ij}$
+
+\subsection{Quadratic Formula}
+$ax^2 + bx + c = 0 \qquad x_{1,2} = \tfrac{-b\pm\sqrt{b^2-4ac}}{2a}$
+
+\subsection{Trigonometric Functions}
+
+\textbf{Law of Cosines:} $c^2 = a^2 + b^2 - 2ab\cos\gamma$
+
+\textbf{Law of Sines:} $\tfrac{\sin\alpha}{a} = \tfrac{b}{\sin\beta} = \tfrac{c}{\sin\gamma}$
+
+Special case: $B = A\cdot\sin\theta$, $C = A\cdot\cos\theta$, $A = \sqrt{B^2+C^2}$
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Properties of Sin and Cos}
+
+\textbf{Even/Odd:} $\cos(-\varphi)=\cos\varphi$ \quad $\sin(-\varphi)=-\sin\varphi$
+
+\textbf{Phase shifts by $\tfrac{\pi}{2}$:}\\
+$\sin\!\left(\varphi+\tfrac{\pi}{2}\right)= \cos\varphi$ \quad $\cos\!\left(\varphi+\tfrac{\pi}{2}\right)=-\sin\varphi$\\
+$\sin\!\left(\varphi-\tfrac{\pi}{2}\right)=-\cos\varphi$ \quad $\cos\!\left(\varphi-\tfrac{\pi}{2}\right)= \sin\varphi$
+
+\textbf{Symmetry about $\pi$:}\\
+$\sin(\pi-\varphi)=\sin\varphi$ \quad $\cos(\pi-\varphi)=-\cos\varphi$
+\end{sectionbox}

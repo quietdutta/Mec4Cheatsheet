@@ -1,0 +1,313 @@
+% ============================================================
+\section{Oscillations}
+% ============================================================
+
+\subsection{Classification of Oscillations}
+
+Harmonic oscillations with arbitrary initial conditions can always be represented by
+\begin{emphbox}
+$x(t) = C\cos(\omega t - \varphi)$
+\end{emphbox}
+By superposition of sine and cosine oscillations, rearranging with $A = C\cos(\alpha)$ and $B = C\sin(\alpha)$:
+\begin{emphbox}
+$x(t) = A\cos(\omega t) + B\sin(\omega t)$
+$\dot{x}(t) = -\omega A\sin(\omega t) + \omega B\cos(\omega t)$
+\end{emphbox}
+
+with $C = \sqrt{A^2+B^2}$ \qquad and \qquad $\varphi = \arctan\!\left(\tfrac{B}{A}\right)$
+
+Using initial conditions, $A$ and $B$ (or $C$ and $\varphi$) can be solved.
+
+\noindent
+\begin{minipage}[t]{0.4\columnwidth}
+\vspace{0pt}
+Amplitude: $C$ \\
+Period:
+\hfill \\[-0.5em]
+\begin{emphbox}
+$T = \tfrac{2\pi}{\omega_0} = \tfrac{1}{f}\ [\mathrm{s}]$
+\end{emphbox}
+Frequency:
+\hfill \\[-0.5em]
+\begin{emphbox}
+$f = \tfrac{1}{T}\ [\mathrm{Hz}]$
+\end{emphbox}
+
+Angular frequency:
+\hfill \\[-0.5em]
+\begin{emphbox}
+$\omega_0 = \tfrac{2\pi}{T} = 2\pi f\ \left[\tfrac{1}{\mathrm{s}}\right]$
+\end{emphbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.6\columnwidth}
+\vspace{0pt}
+\includegraphics[width=\linewidth]{oscillation_sketch_clean}
+\end{minipage}
+
+Phase shift: $\varphi$
+
+linear: $\ddot{x}+\omega_0^2 x = 0$ \quad nonlinear: \quad $\ddot{x}+\omega_0^2\sin(x)=0$ \\
+
+\begin{tablebox}{ll}
+free & no energy input: $\ddot{x}+\omega_0^2 x = 0$\\
+self-excited & energy input: $\ddot{x}+f(x,\dot{x})=0$\\
+parametrically excited & periodic param.: $\ddot{x}+p(t)x=0$\\
+forced & external force: $\ddot{x}+\omega_0^2 x = F(t)$\\
+\end{tablebox}
+
+
+\subsection{Pendulum Oscillations -- Mathematical Pendulum}
+
+\noindent
+\begin{minipage}[t]{0.57\columnwidth}
+\vspace{0pt}
+The equation of motion is: \\
+$mL^2\ddot{\alpha} + mgL\sin(\alpha) = 0$
+
+$\Rightarrow\quad\ddot{\alpha} + \underbrace{\tfrac{g}{L}}_{\omega_0^2}\sin\alpha = 0$ \\
+The mathematical pendulum is nonlinear; the solution is the incomplete elliptic integral: \\
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\columnwidth}
+\vspace{0pt}
+\includegraphics[width=\linewidth]{pendulum_clean}
+\end{minipage}
+\hfill \\[-2em]
+$\int_0^t\diff t = \tfrac{1}{\omega_0}\int_{\alpha_0}^{\alpha}\tfrac{1}{\pm\sqrt{2(\cos\alpha-\cos\alpha_0})}$
+
+This must be solved numerically or using tabulated values.
+
+\textbf{Note on the term `nonlinear':} \\
+The behaviour of a dynamic system is described by an ODE. A system is characterised by the absence of the linearity property:
+\begin{itemize}\itemsep0pt
+  \item Superposition $f(x_a+x_b) = f(x_a)+f(x_b)$
+  \item Homogeneity $f(kx) = kf(x)$ usually absent here
+\end{itemize}
+
+\textbf{State-space representation:} $\dot{x} = f(x)$ with $x_0 = x(t_0)$
+
+\textbf{Linearisation} of $f(x)$ about $x_G$ with $f(x_G)=0 \;\to\; x = x_G+\tilde{x}$:
+
+\begin{emphbox}
+  $f(x_G+\hat{x})\approx\underbrace{f(x_G)}_{=0}+\underbrace{\left.\tfrac{\partial f}{\partial x}\right|_{x_G}}_{\text{Must exist}}\!\!\cdot\tilde{x}+\underbrace{\left.\tfrac{\partial^2 f}{\partial x^2}\right|_{x_G}}_{\text{Not needed}}\!\!\cdot\tilde{x}^2$
+\end{emphbox}
+
+Linearisation about $x_G=0$:
+\begin{emphbox}
+$\sin(\alpha)\approx\alpha\qquad\cos(\alpha)\approx 1\qquad\tan(\alpha)\approx\alpha$
+\end{emphbox}
+For insufficient approximation: $\cos(x)\approx 1-\tfrac{x^2}{2}$
+
+
+\subsection{Free Damped Oscillations}
+
+\noindent\parbox[t]{.42\linewidth}{\includegraphics[width=\linewidth]{img/freemassdampner}}%
+\parbox[t]{.56\linewidth}{\textbf{Damped spring-mass oscillator}\\
+Linear momentum: $m\ddot{x}+d\dot{x}+cx=0$\\
+Normalised ($2\delta=d/m$, $\omega_0^2=c/m$):}
+\begin{emphbox}
+$\ddot{x}+\underbrace{2\delta}_{=d/m}\dot{x}+\underbrace{\omega_0^2}_{=c/m}x=0$
+\end{emphbox}
+
+\textbf{Damped natural frequency:}
+\begin{emphbox}
+  $\omega = \sqrt{\omega_0^2-\delta^2}= \omega_0\sqrt{1-D^2}$
+\end{emphbox}
+
+\textbf{Damped Vibrations:}
+\begin{emphbox}
+  $x(t) = Ce^{-\delta t}\cos(\omega t-\varphi)$ \quad or\\
+  $x(t) = e^{-\delta t}[A\cos(\omega t)+B\sin(\omega t)]$
+\end{emphbox}
+
+\textbf{Envelope Curve:}
+\begin{emphbox}
+  $x_{\mathrm{env.}} = \pm Ce^{-\delta t}$
+
+\end{emphbox}
+
+\textbf{Period:}
+\begin{emphbox}
+  $T = \tfrac{2\pi}{\omega} = \tfrac{2\pi}{\sqrt{\omega_0^2-\delta^2}}$
+\end{emphbox}
+\textbf{Lehr's damping ratio:}
+\begin{emphbox}
+$D = \tfrac{\delta}{\omega_0} = -\sin(\varphi_d) = \tfrac{d}{2\sqrt{cm}}$
+\end{emphbox}
+
+\textbf{Experimental determination of damping}
+
+Logarithmic decrement:
+\begin{emphbox}
+  $\vartheta = \delta T = \tfrac{1}{m}\ln\tfrac{x_n}{x_{n+m}}$
+\end{emphbox}
+
+$m=$ number of amplitudes, \\ $x_n=$ deflection of first amplitude
+
+Damping ratio:
+\begin{emphbox}
+  $D = \tfrac{\vartheta}{\sqrt{4\pi^2+\vartheta^2}}$
+\end{emphbox}
+
+\textbf{Behaviour of eigenvalues:}
+
+\textbf{1.} No damping $\delta=0$: $\lambda_{1,2} = -\sqrt{\omega_0^2} =\pm i\omega_0$
+
+\textbf{2.} Underdamped $\delta^2<\omega_0^2$: \\
+$\lambda_{1,2} = -\delta\pm\sqrt{\omega_0^2-\delta^2}\,i = -\delta\pm i\omega$
+
+\textbf{3.} Critical damping $\delta^2=\omega_0^2$: $\lambda_{1,2}=-\delta=-\omega_0$
+
+With $\omega\to 0$:
+\begin{emphbox}
+  $x(t)=e^{-\delta t}(A+B\omega t)$ \\
+  $\dot{x}(t)= -\delta e^{-\delta t}(A+B\omega t)+e^{-\delta t}B\omega$
+\end{emphbox}
+
+\textbf{4.} Overdamped $\delta^2>\omega_0^2$: \\
+$\lambda_{1,2}=-\delta\pm\underbrace{\sqrt{\delta^2-\omega_0^2}}_{\mu}=-\delta\pm\mu$
+
+\begin{emphbox}
+  $x(t)=Ce^{-\delta t}\cosh(\mu t-\varphi^*)$ \\
+  $\dot{x}(t)=Ce^{-\delta t}\bigl(\mu\sinh(\mu t-\varphi^*)-\delta\cosh(\mu t-\varphi^*)\bigr)$
+\end{emphbox}
+
+For $0\le\delta\le 1$: qualitative behaviour similar to critical case.
+$\Rightarrow$ Envelope, period, log. decrement do not apply.
+Lehr's damping ratio: $D=\delta/\omega_0>1$
+
+
+\subsection{Forced (Excited) Oscillations}
+
+Arises when a time-varying force $f(t)$ acts on the system.
+\textbf{Normalised equation of motion} of a forced, linear, damped spring-mass oscillator:
+\begin{emphbox}
+$\ddot{x}+2\delta\dot{x}+\omega_0^2 x = \hat{x}_e\,E\cos(\Omega t)$
+\end{emphbox}
+
+$\Omega\widehat{=}$ excitation (circular) frequency. \quad
+For imbalance: $m=m_C+m_U$ (total mass).
+
+\begin{tablebox}{p{0.19\columnwidth}p{0.12\columnwidth}p{0.16\columnwidth}p{0.44\columnwidth}}
+\textbf{Excitation} & $E$ & $\hat{x}_e$ & \textbf{Note}\\\hline
+Force & $\omega_0^2$ & $\hat{f}/c$ & $\hat{f}$: force amplitude\\
+Spring base & $\omega_0^2$ & $\hat{y}$ & Amplitude of spring foot\\
+Damper base & $2\delta\Omega$ & $\hat{y}$ & Amplitude of damper foot\\
+Imbalance & $\Omega^2$ & $m_U r/m$ & $r$: eccentricity of imbalance\\
+\end{tablebox}
+
+Excitation types: harmonic, step, impulse, arbitrary deterministic, stochastic.
+
+\textbf{General solution} $x(t)=x_h(t)+x_p(t)$:
+\begin{emphbox}
+$x(t)=Ce^{-\delta t}\cos(\omega t-\phi)+R\cos(\Omega t-\psi)$\\
+$\phantom{x(t)}=\bigl[A\cos(\omega t)+B\sin(\omega t)\bigr]e^{-\delta t}+R\cos(\Omega t-\psi)$
+\end{emphbox}
+$x_p$: steady-state (particular, frequency $\Omega$, amplitude $R$, phase $\psi$). \\
+$x_h$: transient — negligible after settling. Constants $C,\phi$ (or $A,B$) determined from initial conditions applied to the full sum.
+
+\textbf{Amplitude $R$ and phase $\psi$} (substitute ansatz into EOM using addition theorems):
+\begin{emphbox}
+$\tan\psi=\dfrac{2\delta\Omega}{\omega_0^2-\Omega^2}=\dfrac{2D\eta}{1-\eta^2}$
+\end{emphbox}
+\begin{emphbox}
+$R=\dfrac{\hat{x}_e E}{\sqrt{(\omega_0^2-\Omega^2)^2+4\delta^2\Omega^2}}=\dfrac{\hat{x}_e E}{\omega_0^2\sqrt{(1-\eta^2)^2+4D^2\eta^2}}$
+\end{emphbox}
+
+\textbf{Frequency triangle:} $\omega_0^2=\omega^2+\delta^2$ \quad (hyp.\ $\omega_0$, legs $\omega$, $\delta$)
+
+\textbf{Discussion of the particular solution (undamped system, $E=\omega_0^2$):}
+\begin{enumerate}\itemsep0pt
+  \item[\textbf{I.}] $\Omega\to 0$: $R\to\hat{x}_e$ — same amplitude and phase as excitation
+  \item[\textbf{II.}] $\Omega=\omega_0/\sqrt{2}$: in phase, double amplitude $R=2\hat{x}_e$
+  \item[\textbf{III.}] $\Omega\to\omega_0^{\pm}$: $R\to\pm\infty$ — unbounded (resonance)
+  \item[\textbf{IV.}] $\Omega=\sqrt{3}\,\omega_0$: half amplitude, antiphase $R=-\hat{x}_e/2$
+  \item[\textbf{V.}] $\Omega\to\infty$: $R\to 0$ — particular solution vanishes
+\end{enumerate}
+
+\textbf{Undamped oscillator — complete solution} (harmonic spring-base excitation):
+\begin{emphbox}
+$x(t)=C\cos(\omega_0 t-\phi)+\dfrac{\hat{x}_e\omega_0^2}{\omega_0^2-\Omega^2}\cos(\Omega t)$\\[2pt]
+$\dot{x}(t)=-C\omega_0\sin(\omega_0 t-\phi)-\dfrac{\hat{x}_e\omega_0^2\,\Omega}{\omega_0^2-\Omega^2}\sin(\Omega t)$
+\end{emphbox}
+
+\textbf{Resonance} ($\Omega=\omega_0$, $\delta=0$) — amplitude grows linearly with time:
+\begin{emphbox}
+$x(t)=\tfrac{1}{2}\hat{x}_e\omega_0 t\sin(\omega_0 t)$ \quad envelope: $\pm\tfrac{\hat{x}_e\omega_0}{2}\,t$
+\end{emphbox}
+\begin{center}
+\includegraphics[width=0.88\linewidth]{img/resonance}
+\end{center}
+With damping ($\delta>0$): bounded resonance amplitude $R_{\text{res}}=\dfrac{\hat{x}_e E}{2\delta\omega_0}$
+
+\textbf{Beating} ($\Omega\approx\omega_0$, $\delta=0$):
+\begin{emphbox}
+$x(t)=\dfrac{2\hat{x}_e\omega_0^2}{\omega_0^2-\Omega^2}\sin\!\left(\dfrac{\omega_0-\Omega}{2}t\right)\sin(\omega_0 t)$
+\end{emphbox}
+Slow envelope $x_H$ oscillates at frequency $\tfrac{|\omega_0-\Omega|}{2}$; beat period:
+\begin{emphbox}
+$T_s=\dfrac{4\pi}{|\omega_0-\Omega|}$
+\end{emphbox}
+\begin{center}
+\includegraphics[width=0.88\linewidth]{img/modelcurve}
+\end{center}
+
+\textbf{Damped system — particular solution (magnification function):}
+\begin{emphbox}
+$x_p=\hat{x}_e\,V(\Omega,\delta)\cos(\Omega t-\psi) \quad\Rightarrow\quad V=|R(\Omega)|/\hat{x}_e$
+\end{emphbox}
+\begin{emphbox}
+$V(\Omega,\delta)=\dfrac{E}{\sqrt{(\omega_0^2-\Omega^2)^2+4\delta^2\Omega^2}}$
+\end{emphbox}
+
+Normalised ($\eta=\Omega/\omega_0$, $D=\delta/\omega_0$):
+\begin{emphbox}
+$\psi(\Omega,\delta)=\arctan\!\left(\dfrac{2D\eta}{1-\eta^2}\right)$
+\end{emphbox}
+
+Phase: $\quad\eta<1$: $\psi=0$; \quad $\eta=1$: $\psi=\tfrac{\pi}{2}$; \quad $\eta>1$: $\psi=\pi$
+
+Resonance peak location: $\Omega_{\text{res}}=\omega_0\sqrt{1-2D^2}$ (for $D<\tfrac{1}{\sqrt{2}}$)
+
+\textbf{Magnification for each excitation type} ($\eta=\Omega/\omega_0$):
+\begin{tablebox}{p{0.19\columnwidth}p{0.77\columnwidth}}
+Force/spring & $V_F(\eta,D)=\dfrac{1}{\sqrt{(1-\eta^2)^2+4D^2\eta^2}}$\\[4pt]
+Damper base & $V_D(\eta,D)=\dfrac{2D\eta}{\sqrt{(1-\eta^2)^2+4D^2\eta^2}}$\\[4pt]
+Imbalance & $V_U(\eta,D)=\dfrac{\eta^2}{\sqrt{(1-\eta^2)^2+4D^2\eta^2}}$\\
+\end{tablebox}
+
+
+\subsection{Complex (Phasor) Representation}
+
+Real solution and its complex counterpart:
+\begin{emphbox}
+$x(t)=C\cos(\omega_0 t-\varphi)=\operatorname{Re}\!\left\{\bar{C}\,e^{i\omega_0 t}\right\}$
+\end{emphbox}
+Full complex signal: $z(t)=x(t)+iy(t)=Ce^{i(\omega_0 t-\varphi)}=\bar{C}\,e^{i\omega_0 t}$
+
+\textbf{Complex amplitude:} $\bar{C}=Ce^{-i\varphi}=A-iB$,\quad $C=|\bar{C}|=\sqrt{A^2+B^2}$
+
+Key identities: $e^{\pm i\varphi}=\cos\varphi\pm i\sin\varphi$
+
+\textbf{Phasor derivatives:}
+\begin{emphbox}
+$\tfrac{d}{dt}e^{i\Omega t}=i\Omega\,e^{i\Omega t}\qquad
+\tfrac{d^2}{dt^2}e^{i\Omega t}=-\Omega^2 e^{i\Omega t}$
+\end{emphbox}
+
+\textbf{Particular solution via phasors} (undamped, replace $\cos(\Omega t)$ by $e^{i\Omega t}$, take $\operatorname{Re}$ at end):
+\begin{emphbox}
+$\ddot{x}+\omega_0^2 x=\hat{x}_e\omega_0^2\,e^{i\Omega t}
+\;\Rightarrow\;
+x_p=\underbrace{\dfrac{\hat{x}_e\omega_0^2}{\omega_0^2-\Omega^2}}_{R}e^{i\Omega t}$
+\end{emphbox}
+
+\textbf{Damped forced system} (complex ansatz $x_p=\hat{X}e^{i\Omega t}$):
+\begin{emphbox}
+$\left(\omega_0^2-\Omega^2+2i\delta\Omega\right)\hat{X}=\hat{x}_e E$
+\end{emphbox}
+\begin{emphbox}
+$R=|\hat{X}|=\dfrac{\hat{x}_e E}{\sqrt{(\omega_0^2-\Omega^2)^2+4\delta^2\Omega^2}}
+\qquad
+\tan\psi=\dfrac{2\delta\Omega}{\omega_0^2-\Omega^2}$
+\end{emphbox}
+The phasor method gives $R$ and $\psi$ in one step without trigonometric manipulation.

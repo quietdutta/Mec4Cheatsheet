@@ -1,0 +1,203 @@
+% ============================================================
+\section{Oscillations with Finite Degrees of Freedom}
+% ============================================================
+
+\subsection{Equations of Motion}
+
+General form for linear coupled oscillations:
+\begin{emphbox}
+$\ma{M}\ddot{\vec{y}}+\ma{D}\dot{\vec{y}}+\ma{K}\vec{y}=\vec{f}$
+\end{emphbox}
+with $\vec{y}=[y_1,\ldots,y_f]^T$, $f=$ number of degrees of freedom.
+
+$\vec{f}$: excitation vector ($\vec{f}=0\;\to$ free coupled oscillations)\\
+$\ma{M}\in\mathbb{R}^{f\times f}$: mass matrix (symm., pos. def.) $\to$ kin. energy\\
+$\ma{K}\in\mathbb{R}^{f\times f}$: stiffness matrix (symm.) $\to$ pot. energy\\
+$\ma{D}\in\mathbb{R}^{f\times f}$: damping matrix (symm.) $\to$ energy dissipation
+
+\subsection{Free Undamped Coupled Oscillations}
+
+$\ma{M}\ddot{\vec{y}}+\ma{K}\vec{y}=\vec{0}$
+\begin{enumerate}\itemsep0pt
+  \item \textbf{Solution procedure:}
+  \item Eigenvalues: $\det(\ma{K}-\omega^2\ma{M})=0$, $\omega_k$: $k=1,\ldots,f$ natural frequencies
+  \item Eigenvector $\vec{c}^{(k)}$ from: $(\ma{K}-\omega_k^2\ma{M})\cdot\vec{c}^{(k)}=\vec{0}$
+  \item $k$-th natural mode: $\vec{y}^{(k)}(t)=\vec{c}^{(k)}C_k\cos(\omega_k t-\varphi_k)$
+  \item $2f$ constants from initial conditions: $C_k=\sqrt{A_k^2+B_k^2}$
+  \item General solution: $\vec{y}(t)=\sum_{k=1}^f\vec{c}^{(k)}(A_k\cos(\omega_k t)+B_k\sin(\omega_k t))$
+\end{enumerate}
+
+
+\subsection{System with Damping}
+
+$\ma{M}\ddot{\vec{y}}+\ma{D}\dot{\vec{y}}+\ma{K}\vec{y}=\vec{0}$
+
+Ansatz: $\vec{y}=\hat{\vec{c}}e^{\lambda t}$
+
+Characteristic equation: $\det(\lambda^2\ma{M}+\lambda\ma{D}+\ma{K})=0$
+
+
+\subsection{Eigenvector Orthogonality}
+
+For $i\neq j$, eigenvectors are orthogonal with respect to $\ma{M}$ and $\ma{K}$:
+\begin{emphbox}
+$(\vec{c}^{(i)})^T\ma{M}\,\vec{c}^{(j)}=0 \qquad (\vec{c}^{(i)})^T\ma{K}\,\vec{c}^{(j)}=0$
+\end{emphbox}
+For $i=j$, the \textbf{modal mass} and \textbf{modal stiffness} are:
+\begin{emphbox}
+$\hat{m}_i = (\vec{c}^{(i)})^T\ma{M}\,\vec{c}^{(i)} \qquad \hat{k}_i = (\vec{c}^{(i)})^T\ma{K}\,\vec{c}^{(i)} = \omega_i^2\hat{m}_i$
+\end{emphbox}
+
+In matrix form with modal matrix $\ma{\Phi}=[\vec{c}^{(1)}\;\cdots\;\vec{c}^{(f)}]$:
+\begin{emphbox}
+$\ma{\Phi}^T\ma{M}\ma{\Phi}=\hat{\ma{M}}=\mathrm{diag}(\hat{m}_1,\ldots,\hat{m}_f)$\\
+$\ma{\Phi}^T\ma{K}\ma{\Phi}=\hat{\ma{K}}=\mathrm{diag}(\hat{k}_1,\ldots,\hat{k}_f)$
+\end{emphbox}
+
+\textbf{Mass normalisation} — scale each eigenvector so $\hat{m}_i=1$:
+\begin{emphbox}
+$\vec{c}^{(i)}_{\text{norm}}=\dfrac{\vec{c}^{(i)}}{\sqrt{\hat{m}_i}} \;\Rightarrow\;
+\ma{\Phi}^T\ma{M}\ma{\Phi}=\ma{E}\;(\text{identity})$\\
+$\ma{\Phi}^T\ma{K}\ma{\Phi}=\hat{\ma{K}}=\mathrm{diag}(\omega_1^2,\ldots,\omega_f^2)$
+\end{emphbox}
+
+\textbf{Stiffness normalisation} — scale so $\hat{k}_i=1$:
+$\vec{c}^{(i)}_{\text{norm}}=\dfrac{\vec{c}^{(i)}}{\sqrt{\hat{k}_i}}
+\;\Rightarrow\; \ma{\Phi}^T\ma{K}\ma{\Phi}=\ma{E}$,\;
+$\ma{\Phi}^T\ma{M}\ma{\Phi}=\mathrm{diag}(1/\omega_i^2)$
+
+
+\subsection{Modal Transformation to Normal Form}
+
+For $\ma{M}\ddot{\vec{y}}+\ma{K}\vec{y}=\vec{0}$, substitute $\vec{y}(t)=\ma{\Phi}\,\vec{q}(t)$:
+\begin{emphbox}
+$\vec{y}(t)=\sum_{k=1}^{f}\vec{c}^{(k)}q_k(t)=
+\underbrace{[\vec{c}^{(1)}\;\cdots\;\vec{c}^{(f)}]}_{\text{Modal matrix }\ma{\Phi}}\cdot\vec{q}(t)$
+\end{emphbox}
+$\vec{q}(t)$: modal coordinates. Since $\ma{\Phi}$ is constant: $\ma{\Phi}^{-1}=\hat{\ma{M}}^{-1}\ma{\Phi}^T\ma{M}$, so
+\begin{emphbox}
+$\vec{q}(t)=\ma{\Phi}^{-1}\vec{y}(t)$ \quad (linear coordinate transformation, holds for derivatives too)
+\end{emphbox}
+
+Pre-multiply by $\ma{\Phi}^T$, use orthogonality $\Rightarrow$ $f$ \textbf{decoupled} equations:
+\begin{emphbox}
+$\ddot{q}_i+\omega_i^2 q_i=0 \qquad i=1(1)f$
+\end{emphbox}
+Each solved independently. Initial conditions:
+\begin{emphbox}
+$\vec{q}(t_0)=\vec{q}_0=\ma{\Phi}^{-1}\vec{y}_0 \qquad \dot{\vec{q}}_0=\ma{\Phi}^{-1}\dot{\vec{y}}_0$
+\end{emphbox}
+After solving for $\vec{q}(t)$, back-transform: $\vec{y}(t)=\ma{\Phi}\,\vec{q}(t)$.
+
+
+\subsection{Rayleigh (Proportional) Damping}
+
+Damping matrix hard to measure directly. \textbf{Rayleigh ansatz} ($\alpha,\beta$ from experiments):
+\begin{emphbox}
+$\ma{D}=\alpha\ma{M}+\beta\ma{K}$
+\end{emphbox}
+
+Modal transformation (mass-normalised $\ma{\Phi}$) of $\ma{M}\ddot{\vec{y}}+\ma{D}\dot{\vec{y}}+\ma{K}\vec{y}=\vec{0}$:
+\begin{emphbox}
+$\underbrace{\ma{\Phi}^T\ma{M}\ma{\Phi}}_{\ma{E}}\ddot{\vec{q}}+
+\underbrace{\ma{\Phi}^T\ma{D}\ma{\Phi}}_{\hat{\ma{D}}}\dot{\vec{q}}+
+\underbrace{\ma{\Phi}^T\ma{K}\ma{\Phi}}_{\hat{\ma{K}}}\vec{q}=\vec{0}$
+\end{emphbox}
+
+$\hat{\ma{D}}=\alpha\ma{E}+\beta\hat{\ma{K}}$ is \textbf{diagonal} (Rayleigh preserves decoupling). \\
+$i$-th decoupled damped equation:
+\begin{emphbox}
+$\ddot{q}_i+2\delta_i\dot{q}_i+\omega_i^2 q_i=0 \qquad\text{with}\quad \delta_i=\tfrac{\alpha+\beta\omega_i^2}{2}$
+\end{emphbox}
+Lehr's ratio per mode: $D_i=\delta_i/\omega_i=\dfrac{\alpha}{2\omega_i}+\dfrac{\beta\omega_i}{2}$
+
+\textbf{With external excitation $\vec{F}(t)$:}
+\begin{emphbox}
+$\ma{E}\ddot{\vec{q}}+\hat{\ma{D}}\dot{\vec{q}}+\hat{\ma{K}}\vec{q}=\ma{\Phi}^T\vec{F}(t)$
+\end{emphbox}
+$i$-th equation: $\ddot{q}_i+2\delta_i\dot{q}_i+\omega_i^2 q_i=[\ma{\Phi}^T\vec{F}]_i$ — solvable as single-DOF forced oscillator.
+
+
+\subsection{Forced Multi-DOF Oscillations}
+
+EOM with harmonic excitation:
+\begin{emphbox}
+$\ma{M}\ddot{\vec{y}}+\ma{D}\dot{\vec{y}}+\ma{K}\vec{y}=\vec{F}(t)$
+\end{emphbox}
+General solution ansatz: $\vec{y}(t)=\vec{y}_h(t)+\vec{y}_p(t)$
+
+Natural frequencies and eigenvectors as per eigenvalue problem (Sec.\ 3.2/3.3).
+
+For undamped $f=2$, characteristic polynomial factors as:
+\begin{emphbox}
+$p(\omega)=(\omega^2-\omega_1^2)(\omega^2-\omega_2^2)$
+\end{emphbox}
+
+\textbf{Particular solution} for $\vec{F}(t)=\hat{\vec{F}}\cos(\Omega t)$, ansatz:
+\begin{emphbox}
+$\vec{y}_p(t)=\begin{bmatrix}R_1\\\vdots\\R_f\end{bmatrix}\cos(\Omega t)
+\;\Rightarrow\;
+(\ma{K}-\Omega^2\ma{M})\vec{R}=\hat{\vec{F}}$
+\end{emphbox}
+Substitute $\vec{y}_p$ and its derivatives into the EOM and solve for $\vec{R}$.
+
+\textbf{Undamped $f=2$ — amplitude via Cramer's rule:}
+\begin{emphbox}
+$R_i=\dfrac{\text{(numerator from Cramer's rule)}}{N(\Omega)}$
+\end{emphbox}
+
+\textbf{Key trick:} $N(\Omega)=\det(\ma{K}-\Omega^2\ma{M})$ is identical to $p(\omega)$ with $\omega\to\Omega$:
+\begin{emphbox}
+$N(\Omega)=(\Omega^2-\omega_1^2)(\Omega^2-\omega_2^2)$
+\end{emphbox}
+$\Rightarrow$ \textbf{2 resonance frequencies}: $N(\Omega)=0$ at $\Omega=\omega_1$ or $\Omega=\omega_2$ (unbounded amplitudes).
+
+\textbf{Vibration absorber (Tilgung):}
+
+If the amplitude of the excited DOF equals zero while another DOF oscillates at excitation frequency $\Omega_T$:
+\begin{emphbox}
+$R_{\text{excited}}=0 \;\Leftrightarrow\; \text{numerator of }R_{\text{excited}}=0$
+\end{emphbox}
+For a 2-DOF system (primary mass $m_1$, absorber $m_2$, absorber stiffness $c_2$), excited at DOF 1:
+\begin{emphbox}
+$R_1=0 \;\Leftrightarrow\; \Omega_T=\sqrt{\dfrac{c_2}{m_2}}=\omega_{T}$
+\end{emphbox}
+$\omega_T$: natural frequency of the absorber subsystem alone.\\
+At $\Omega=\Omega_T$: primary mass stands still; absorber mass carries the full dynamic load.
+
+
+\subsection{Vector Iteration — Power Method}
+
+\textbf{Goal:} find lowest natural frequency $\omega_1$ and eigenvector $\vec{c}^{(1)}$ of
+$\ma{K}\vec{c}=\omega^2\ma{M}\vec{c}$ numerically (needed when $f>3$).
+
+\textbf{Iteration rule} (one step $n-1\to n$):
+\begin{emphbox}
+$\vec{x}_n = \ma{K}^{-1}\ma{M}\,\vec{x}_{n-1}$
+\quad (solve $\ma{K}\vec{x}_n=\ma{M}\vec{x}_{n-1}$ for $\vec{x}_n$)
+\end{emphbox}
+
+\begin{cookbox}{Algorithm}
+\item Choose arbitrary start vector $\vec{x}_0$
+\item Solve linear system $\ma{K}\vec{x}_n=\ma{M}\vec{x}_{n-1}$
+\item Normalise $\vec{x}_n$ (e.g.\ divide by largest component)
+\item Repeat until $\vec{x}_n \parallel \vec{x}_{n-1}$ (direction converged $\to\vec{c}^{(1)}$)
+\end{cookbox}
+
+\textbf{Why it converges:} expanding $\vec{x}_0=\sum_k b_0^{(k)}\vec{c}^{(k)}$:
+\[
+\vec{x}_n=\sum_k\!\left(\tfrac{1}{\omega_k^2}\right)^{\!n}\!b_0^{(k)}\vec{c}^{(k)}
+\;\xrightarrow{n\to\infty}\;
+\left(\tfrac{1}{\omega_1^2}\right)^{\!n}b_0^{(1)}\vec{c}^{(1)}
+\]
+since $\omega_1<\omega_k$ for $k>1$ $\Rightarrow$ $(\omega_1/\omega_k)^{2n}\to 0$.
+
+\textbf{Rayleigh quotient} (eigenvalue estimate from current iterate $\vec{x}$):
+\begin{emphbox}
+$\omega_1^2\approx\dfrac{\vec{x}^T\ma{K}\,\vec{x}}{\vec{x}^T\ma{M}\,\vec{x}}$
+\end{emphbox}
+Use this to extract $\omega_1^2$ each iteration (upper bound; converges from above).
+
+\textbf{Note:} to find \emph{largest} $\omega_f$, replace $\ma{K}^{-1}\ma{M}$ with $\ma{M}^{-1}\ma{K}$.
+
+MATLAB: \texttt{[PHI, EW] = eig(K, M)} returns all modes directly.

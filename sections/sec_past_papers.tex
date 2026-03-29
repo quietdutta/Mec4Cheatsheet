@@ -1,0 +1,65 @@
+% ============================================================
+\section{Past Papers}
+% ============================================================
+
+% ============================================================
+% SoSe 2023 -- Numerical Structural Mechanics
+% ============================================================
+
+\subsection*{Cable ODE: Analytical + FDM (SoSe23 P1)}
+
+\textbf{a) Analytical.} ODE: $u_{zz}=-q_0/S$. Integrate twice, apply $u_z(0)=u_z(L)=0$:
+$C_2=0$,\; $C_1=q_0L/(2S)$
+\begin{emphbox}
+$u_z(x)=\dfrac{q_0}{2S}x(L-x)$
+\end{emphbox}
+
+\textbf{b) FDM} ($\Delta x=L/3$, 4 nodes, pins at $x_1,x_4$). Central difference at interior nodes:
+
+Node 2: $-2u_2+u_3=-\alpha$;\quad Node 3: $u_2-2u_3=-\alpha$,\quad $\alpha=\tfrac{q_0 L^2}{9S}$
+
+From eq.\,3: $u_5=-u_2$; sub.\ into eq.\,2: $u_2=u_3=\alpha$ (exact -- true soln is quadratic).
+\begin{emphbox}
+$u_{z,2}=u_{z,3}=\dfrac{q_0L^2}{9S}$
+\end{emphbox}
+
+\subsection*{2D Truss FEM (SoSe23 P2)}
+
+\textbf{a) Element K} ($K_0=EA/l$, $c=\cos\theta$, $s=\sin\theta$):
+\[K^{(e)}=\tfrac{EA_e}{l_e}\begin{pmatrix}c^2&cs&{-}c^2&{-}cs\\cs&s^2&{-}cs&{-}s^2\\{-}c^2&{-}cs&c^2&cs\\{-}cs&{-}s^2&cs&s^2\end{pmatrix}\]
+
+\textbf{Elem\,1} ($\theta_1{=}90°$, $c{=}0$, $s{=}1$, $l_1{=}l$): DOF $[u_{4x},u_{4y},u_{2x},u_{2y}]$
+\[K^{(1)}=K_0\begin{pmatrix}0&0&0&0\\0&1&0&{-1}\\0&0&0&0\\0&{-1}&0&1\end{pmatrix}\]
+
+\textbf{Elem\,2} ($\theta_2{=}3\pi/4$, $c{=}{-}\tfrac{\sqrt{2}}{2}$, $s{=}\tfrac{\sqrt{2}}{2}$, $A_2{=}2A$, $\tfrac{EA_2}{l_2}{=}\sqrt{2}K_0$): DOF $[u_{2x},u_{2y},u_{3x},u_{3y}]$
+\[K^{(2)}=\tfrac{K_0}{\sqrt{2}}\begin{pmatrix}1&{-1}&{-1}&1\\{-1}&1&1&{-1}\\{-1}&1&1&{-1}\\1&{-1}&{-1}&1\end{pmatrix}\]
+
+\textbf{b) Assemble:} Map element DOFs to global $6\times6$ indices, superpose $K=K^{(1)}_\text{glob}+K^{(2)}_\text{glob}$.
+
+\textbf{c) BCs:} Node\,4 fixed: $u_3{=}u_4{=}0$; Node\,2 horiz.\ roller: $u_1{=}0$; Node\,3 vert.\ roller: $u_6{=}0$.
+Free DOFs: $u_2,u_5$. Reduced $2\times2$ system:
+\[K_0\begin{pmatrix}1+\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{2}}\\\tfrac{1}{\sqrt{2}}&\tfrac{1}{\sqrt{2}}\end{pmatrix}\begin{pmatrix}u_2\\u_5\end{pmatrix}=\begin{pmatrix}-F\\0\end{pmatrix}\]
+Row\,2: $u_5=-u_2$;\; sub.\ into row\,1: $K_0 u_2=-F$
+\begin{emphbox}
+$u_2=-\dfrac{Fl}{EA},\quad u_5=+\dfrac{Fl}{EA}$
+\end{emphbox}
+
+\textbf{d) Prescribed disp.}\ $\mathbf{u}=[0,0,0,a_0,0,0]^\top$: $\mathbf{F}^\text{sol}=\mathbf{K}\mathbf{u}$ = col.\,4 of $K$ scaled by $a_0$:
+\begin{emphbox}
+$\mathbf{F}^\text{sol}=\dfrac{EAa_0}{l}[0,-1,0,1,0,0]^\top$
+\end{emphbox}
+
+\subsection*{Virtual Work: Gerber Beam (SoSe23 P3)}
+
+A--hinge--B--C beam; $A$ fixed pin, $B$ roller at $x{=}5.5a$, $C$ fixed pin at $x{=}8a$; hinge at $x{=}4a$; $F{\downarrow}$ at $x{=}2a$.
+
+Apply $\delta u_B{=}1$. Right seg.\ $[4a,8a]$ linear from $C$ to $B$:
+$\delta u_\text{hinge}=\tfrac{8a-4a}{2.5a}=\tfrac{8}{5}$
+
+Left seg.\ $[0,4a]$ linear from $A$ to hinge:
+$\delta u_F=\tfrac{8}{5}\cdot\tfrac{2a}{4a}=\tfrac{4}{5}$
+
+PVW: $F_B\cdot 1-F\cdot\tfrac{4}{5}=0$
+\begin{emphbox}
+$F_B=\dfrac{4}{5}F$
+\end{emphbox}

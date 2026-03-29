@@ -1,0 +1,149 @@
+% ============================================================
+\section{Kinematics}
+% ============================================================
+
+The study of motion of points, bodies and systems \emph{without} considering cause and effect. Describes: position, velocity and acceleration.
+
+\subsection{Rectilinear Motion}
+
+Position: $x(t)$ \qquad
+Velocity: $v=\tfrac{dx}{dt}=\dot{x}$ \qquad
+Acceleration: $a=\tfrac{dv}{dt}=\ddot{x}$
+
+
+\subsection{Kinematic Relations}
+
+\begin{tablebox}{ll}
+\textbf{Given} & \textbf{Find}\\\hline
+$a(t)$ & $v(t)=v_0+\int_{t_0}^t a\,\diff t$; \quad $x(t)=x_0+\int_{t_0}^t v\,\diff t$\\[3pt]
+$a(v)$ & $x(v)=x_0+\int_{v_0}^v\tfrac{v}{a(v)}\diff v$; \quad $t(v)=t_0+\int_{v_0}^v\tfrac{\diff v}{a(v)}$\\[3pt]
+$a(x)$ & $v(x)=\sqrt{v_0^2+2\int_{x_0}^x a(x)\diff x}$; \quad $t(x)=t_0+\int_{x_0}^x\tfrac{\diff x}{v(x)}$\\[3pt]
+$v(x)$ & $a(x)=v\tfrac{dv}{dx}=\tfrac{1}{2}\tfrac{d}{dx}v^2$; \quad $t(x)=t_0+\int_{x_0}^x\tfrac{\diff x}{v(x)}$\\
+\end{tablebox}
+
+since: $\diff t=\tfrac{\diff v}{a(v)}$ and $\diff x=\tfrac{v}{a(v)}\diff v$
+
+\subsection{Circular Motion}
+
+\begin{tablebox}{ll}
+Angle of rotation: & $\varphi=s/r$\\
+Velocity: & $v=r\dot{\varphi}=r\omega$\\
+Angular velocity: & $\omega=\diff\varphi/\diff t$\\
+Tangential acceleration: & $a_t=r\ddot{\varphi}=r\dot{\omega}$\\
+Centripetal acceleration: & $a_n=v^2/r=r\omega^2$\\
+Angular acceleration: & $\alpha=\diff^2\varphi/\diff t^2=\diff\omega/\diff t$\\\hline
+\multicolumn{2}{l}{Rotation $\omega=\mathrm{const.}$: \quad Rotation $\alpha=\mathrm{const.}$:}\\
+$\varphi=\omega t=s/r$ & $\varphi=\omega_0 t+\tfrac{1}{2}\alpha t^2=s/r$\\
+$\omega=2\pi/T=2\pi f=v/r$ & $\omega=\omega_0+\alpha t=v/r$\\
+$f=1/T=n/t$ & $\alpha=\mathrm{const.}=a/r$\\
+\end{tablebox}
+
+
+\subsection{Polar Coordinates}
+
+$\vec{r}=r\,\vec{e}_r$
+
+$\vec{v}=\dot{r}\,\vec{e}_r+r\dot{\varphi}\,\vec{e}_\varphi$
+
+$\vec{a}=\underbrace{(\ddot{r}-r\dot{\varphi}^2)}_{\mathrm{Radial}}\vec{e}_r+\underbrace{(r\ddot{\varphi}+2\dot{r}\dot{\varphi})}_{\mathrm{Circumferential}}\vec{e}_\varphi$
+
+
+\subsection{Cylindrical Coordinates}
+
+$\vec{r}=r\,\vec{e}_r+z\,\vec{e}_z$, \quad
+$\vec{v}=\dot{r}\,\vec{e}_r+r\dot{\varphi}\,\vec{e}_\varphi+\dot{z}\,\vec{e}_z$
+
+$\vec{a}=(\ddot{r}-r\dot{\varphi}^2)\vec{e}_r+(r\ddot{\varphi}+\underbrace{2\dot{r}\dot{\varphi}}_{\text{Coriolis}})\vec{e}_\varphi+\ddot{z}\,\vec{e}_z$
+
+
+\subsection{Relative Kinematics}
+
+Immediately clear: \begin{emphbox}$\vec{r}_{\mathrm{abs}}=\vec{r}_{OO'}+\vec{r}_{\mathrm{rel}}$\end{emphbox}
+
+Time derivative in $K$:
+$\vec{v}_{\mathrm{abs}}=\underbrace{\vec{v}_{OO'}}_{\mathrm{Transl.}\atop\mathrm{velocity}}+\underbrace{\vec{\omega}_{KK'}\times\vec{r}_{\mathrm{rel}}}_{\mathrm{Rot.\ velocity}}+\vec{v}_{\mathrm{rel}}$
+
+Absolute acceleration (all in $K$):
+\begin{emphbox}
+$\vec{a}_{OP}=\underbrace{\vec{a}_{OO'}+\dot{\vec{\omega}}\times\vec{r}_{O'P}+\vec{\omega}\times(\vec{\omega}\times\vec{r}_{O'P})}_{\vec{a}_{\mathrm{frame}}}+\underbrace{2\vec{\omega}\times\vec{v}_{O'P}}_{\vec{a}_{\mathrm{Coriolis}}}+\vec{a}_{O'P}$
+\end{emphbox}
+
+\begin{tablebox}{lll}
+Meaning & Notation & \\
+\hline
+Position of $P$ w.r.t. $O$ & $\vec{r}_{OP}$ & $\vec{r}_{\mathrm{abs}}$\\
+Position of $P$ w.r.t. $O'$ & $\vec{r}_{O'P}$ & $\vec{r}_{\mathrm{rel}}$\\
+Velocity of $P$ rel. to $K$ & $\vec{v}_{OP}=\tfrac{d}{dt}\vec{r}_{OP}$ & $\vec{v}_{\mathrm{abs}}$\\
+Velocity of $P$ rel. to $K'$ & $\vec{v}_{O'P}=\tfrac{d'}{dt}\vec{r}_{O'P}$ & $\vec{v}_{\mathrm{rel}}$\\
+\end{tablebox}
+
+\textbf{Note:} One can only differentiate in the system in which one is currently moving.
+
+\textbf{Velocity:}
+$\vec{v}_{OP,K}=\underbrace{\vec{v}_{OO',K}+\vec{\omega}_{KK',K}\times\vec{r}_{O'P,K}}_{\vec{v}_{\mathrm{frame}}}+\underbrace{\vec{v}_{O'P,K}}_{\vec{v}_{\mathrm{rel}}}$
+
+
+\subsection{Transformation Matrix $S_{KK'}$}
+
+\includegraphics[width=\linewidth]{img/transformationmatrix}
+\begin{itemize}\itemsep0pt
+  \item Rotation matrix / direction cosine matrix
+  \item Defines rotation of $K'$ relative to $K$
+  \item Translation of the origin has no influence
+\end{itemize}
+
+$S_{KK'}=\begin{pmatrix}\cos(xx')&\cos(xy')&\cos(xz')\\\cos(yx')&\cos(yy')&\cos(yz')\\\cos(zx')&\cos(zy')&\cos(zz')\end{pmatrix}$
+
+General properties: \\
+$b_K=S_{KK'}b_{K'}$; \; $b_{K'}=S_{K'K}b_K$
+
+$S_{KK'}=(S_{K'K})^T=(S_{K'K})^{-1}$
+
+
+\subsection{Elementary Rotations}
+
+\textbf{Rotation about $x$-axis by $\alpha$:}
+$S_{KK'}=\begin{pmatrix}1&0&0\\0&\cos\alpha&-\sin\alpha\\0&\sin\alpha&\cos\alpha\end{pmatrix}$
+
+\textbf{Rotation about $y$-axis by $\beta$:}
+$S_{KK'}=\begin{pmatrix}\cos\beta&0&\sin\beta\\0&1&0\\-\sin\beta&0&\cos\beta\end{pmatrix}$
+
+\textbf{Rotation about $z$-axis by $\gamma$:}
+$S_{KK'}=\begin{pmatrix}\cos\gamma&-\sin\gamma&0\\\sin\gamma&\cos\gamma&0\\0&0&1\end{pmatrix}$
+
+
+\subsection{Euler Angles}
+
+Sequence: $e^*_z,\,e^*_x,\,e^*_z$ with angles $\psi,\eta,\varphi$:
+
+$S_{KK'}=\begin{pmatrix}c\psi c\varphi-s\psi c\eta s\varphi&-c\psi s\varphi-s\psi c\eta c\varphi&s\psi s\eta\\s\psi c\varphi+c\psi c\eta s\varphi&-s\psi s\varphi+c\psi c\eta c\varphi&-c\psi s\eta\\s\eta s\varphi&s\eta c\varphi&c\eta\end{pmatrix}$
+
+
+\subsection{Cardan Angles}
+
+$\displaystyle
+S_{KK'}=
+\scalebox{0.9}{$
+\underbrace{\begin{pmatrix}1&0&0\\0&c\alpha&-s\alpha\\0&s\alpha&c\alpha\end{pmatrix}}_{R_x(\alpha)}
+\underbrace{\begin{pmatrix}c\beta&0&s\beta\\0&1&0\\-s\beta&0&c\beta\end{pmatrix}}_{R_y(\beta)}
+\underbrace{\begin{pmatrix}c\gamma&-s\gamma&0\\s\gamma&c\gamma&0\\0&0&1\end{pmatrix}}_{R_z(\gamma)}
+$}
+$
+
+
+$S_{KK'}=\begin{pmatrix}c\beta c\gamma&-c\beta s\gamma&s\beta\\c\alpha s\gamma+s\alpha s\beta c\gamma&c\alpha c\gamma-s\alpha s\beta s\gamma&-s\alpha c\beta\\s\alpha s\gamma-c\alpha s\beta c\gamma&s\alpha c\gamma+c\alpha s\beta s\gamma&c\alpha c\beta\end{pmatrix}$
+
+Small angles $|\alpha|,|\beta|,|\gamma|\ll 1$:
+$S_{KK'}=\begin{pmatrix}1&-\gamma&\beta\\\gamma&1&-\alpha\\-\beta&\alpha&1\end{pmatrix}$
+
+
+\subsection{Angular Velocity}
+
+\textbf{a) Differentiation and skew-symmetric tensor:}
+$\tilde{\omega}_{KK',K}=\dot{S}_{KK'}S^T_{KK'}=\begin{pmatrix}0&-\omega_z&\omega_y\\\omega_z&0&-\omega_x\\-\omega_y&\omega_x&0\end{pmatrix}$
+
+$\vec{\omega}_{KK',K}=\begin{pmatrix}\omega_x\\\omega_y\\\omega_z\end{pmatrix}$
+
+\textbf{b) Vector addition of elementary angular velocities:}
+
+$\vec{\omega}_{KK',K'}=\begin{pmatrix}\sin\varphi\sin\eta&\cos\varphi&0\\\cos\varphi\sin\eta&-\sin\varphi&0\\\cos\eta&0&1\end{pmatrix}\cdot\begin{pmatrix}\dot{\psi}\\\dot{\eta}\\\dot{\varphi}\end{pmatrix}$ (Kinematic Euler equation)

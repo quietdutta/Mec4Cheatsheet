@@ -1,0 +1,41 @@
+% ============================================================
+\section{Principles of Mechanics}
+% ============================================================
+
+\subsection{D'Alembert's Principle}
+
+Introduce inertial (pseudo) force and moment \emph{opposing} acceleration:
+\begin{emphbox}
+$\vec{F}_I=-m\vec{a}_S \qquad M_{IA}=-\Theta_A\ddot{\varphi}$
+\end{emphbox}
+Dynamic equilibrium (draw $\vec{F}_I$, $M_{IA}$ into FBD opposite to positive direction):
+\begin{emphbox}
+$\delta U + \delta U_I = 0$
+\end{emphbox}
+Virtual work of all real \emph{and} inertial forces/moments vanishes for any virtual displacement $\delta q$.\\
+\textbf{Advantage:} constraint forces do no virtual work $\Rightarrow$ equations of motion without reactions.
+
+\subsection{Lagrange Equations (2nd Kind)}
+
+$n$ DOF, generalised coordinates $q_j$, generalised velocities $\dot{q}_j$:
+\begin{emphbox}
+$\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}_j}-\dfrac{\partial L}{\partial q_j}=Q_j \quad j=1,\ldots,n$
+\end{emphbox}
+$L=T-V$ (Lagrangian). \quad Conservative forces: $Q_j=0$.\\
+Non-conservative generalised force: $Q_j=\sum_i\vec{F}_i\cdot\tfrac{\partial\vec{r}_i}{\partial q_j}$
+
+\textbf{Recipe:}
+\begin{cookbox}{Lagrange Procedure}
+  \item Choose $n$ independent generalised coordinates $q_j$
+  \item Express kinematics: positions \& velocities in terms of $q_j,\dot{q}_j$
+  \item Compute $T=\tfrac{1}{2}m v_S^2+\tfrac{1}{2}\vec{\omega}\cdot\ma{I}_S\cdot\vec{\omega}$ and $V$ (gravity: $mgs_z$; spring: $\tfrac{1}{2}c\Delta^2$)
+  \item Form $L=T-V$ and differentiate for each $q_j$
+  \item Substitute into Lagrange equation $\Rightarrow$ EOM
+  \item Linearise for small oscillations: $\sin q\approx q$, $\cos q\approx 1$
+\end{cookbox}
+
+\textbf{Linearised EOM} (about equilibrium $q_j=0$):
+\begin{emphbox}
+$\ma{M}\ddot{\vec{q}}+\ma{K}\vec{q}=\vec{0}$
+\end{emphbox}
+where $M_{jk}=\left.\tfrac{\partial^2 T}{\partial\dot{q}_j\partial\dot{q}_k}\right|_0$, \quad $K_{jk}=\left.\tfrac{\partial^2 V}{\partial q_j\partial q_k}\right|_0$

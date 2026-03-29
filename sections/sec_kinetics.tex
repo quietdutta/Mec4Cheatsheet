@@ -1,0 +1,247 @@
+% ============================================================
+\section{Kinetics}
+% ============================================================
+
+Kinetics relates forces to motion.
+
+\subsection{Force Classification}
+
+\begin{tablebox}{ll}
+\multicolumn{2}{l}{\textbf{Applied Forces}}\\\hline
+Weight: & $F_G=mg$\\
+Spring force: & $F_F=k\ell$, \; spring deflection $\ell=\ell-\ell_0$\\
+Torsional spring: & $M_F=\varphi k$\\
+Damper force: & $F_D=d\dot{\ell}$\\
+Rotational damper: & $M_D=-\dot{\varphi}d$\\
+Sliding friction: & $F_R=\mu\cdot|F_N|$\\
+Static friction: & $|F_R|\le\mu_0\cdot|F_N|$ (reaction force!)\\\hline
+Reaction forces & from bearings and guides, initially unknown\\
+\end{tablebox}
+
+
+
+\subsection{Degrees of Freedom}
+
+
+$n$: mass points, \; $r$: kinematic constraints
+
+Space: $f=3n-r$ \qquad Plane: $f=2n-r$
+
+\begin{cookbox}{Recipe: Degrees of Freedom}
+  \item Count unconstrained DOF per body:\\
+    Rigid body 2D: $3$;\quad Point mass 2D: $2$;\quad Rigid body 3D: $6$
+  \item Subtract constraints (each removes 1 DOF):\\
+    Surface contact: $-1$;\quad Rolling w/o slip: $-1$;\quad Pin joint: $-2$;\quad Inextensible rope: $-1$
+  \item Compute $f = \text{(total unconstrained DOF)} - \text{(constraints)}$
+  \item Check: can the entire configuration be described by $f$ independent coordinates?
+\end{cookbox}
+
+\subsection{Centre of Mass}
+
+$\vec{r}_{OS}=\tfrac{\sum\vec{r}_{OSi}\cdot m_i}{\sum m_i}=\tfrac{1}{m}\int_K\vec{r}\,\diff m$
+
+\subsection{Newton's Laws}
+
+\textbf{1st Newton's Law (Law of Inertia):}
+$\vec{p}=m\vec{v}=\mathrm{const.}$
+
+\textbf{2nd Newton's Law (Law of Motion):}
+$\tfrac{d\vec{p}}{dt}=\tfrac{d(m\vec{v})}{dt}=\vec{F}=\sum_i\vec{F}_i$
+
+For $m=\mathrm{const.}$: $m\vec{a}=\vec{F}$
+
+\textbf{3rd Newton's Law (actio = reactio):}
+$\vec{F}_{12}+\vec{F}_{21}=\vec{0}$
+
+\subsection{Linear Momentum Theorem for Rigid Bodies}
+
+\begin{emphbox}
+Momentum: $\vec{p}_O=m\vec{v}_{OS}$\qquad
+Theorem: $\tfrac{d}{dt}\vec{p}_O=m\vec{a}_{OS}=\vec{F}^a$
+\end{emphbox}
+
+\subsection{Angular Momentum Theorem for Rigid Bodies}
+
+\begin{emphbox}
+Angular mom.: $\vec{L}_O=\ma{I}_S\cdot\vec{\omega}$\qquad
+Theorem: $\tfrac{d}{dt}\vec{L}_O=\ma{I}_S\dot{\vec{\omega}}=\vec{M}^a_O$
+\end{emphbox}
+
+With arbitrarily moving body-fixed point $Q$:
+$\tfrac{d}{dt}\vec{L}_Q+\vec{r}_{QS}\times m\vec{a}_{OQ}=\vec{M}^a_Q$
+
+\textbf{Simplification for:}
+1. $Q=S$: $\vec{r}_{QS}=0\Rightarrow\tfrac{d}{dt}\vec{L}_S=\vec{M}^a_S$
+2. $Q=O$ (fixed point): $\vec{a}_{OQ}=0\Rightarrow\tfrac{d}{dt}\vec{L}_O=\vec{M}^a_O$
+
+\begin{emphbox}
+Linear mom.: $m\vec{a}_{OS}=\vec{F}^a$\\
+Angular mom.: $\ma{I}_S\dot{\vec{\omega}}_{KK'}+\vec{\omega}_{KK'}\times\ma{I}_S\vec{\omega}_{KK'}=\vec{M}^a_S$
+\end{emphbox}
+
+\textbf{Drallsatz in frame $K$:}
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}\boldsymbol{L}_{S,K}
+= \boldsymbol{I}_{S,K}\,\dot{\boldsymbol{\omega}}_K
++ \boldsymbol{\omega}_K \times \bigl(\boldsymbol{I}_{S,K}\,\boldsymbol{\omega}_K\bigr)
+\]
+Proof: $\boldsymbol{I}_{S,K}(t)=\boldsymbol{S}\,\boldsymbol{I}_{S,K'}\,\boldsymbol{S}^T$,\;
+$\dot{\boldsymbol{S}}=\tilde{\boldsymbol{\omega}}\,\boldsymbol{S}$,\;
+$\dot{\boldsymbol{S}}^T=-\boldsymbol{S}^T\tilde{\boldsymbol{\omega}}$
+\[
+\Rightarrow\;
+\dot{\boldsymbol{I}}_{S,K}\,\boldsymbol{\omega}_K
+= \tilde{\boldsymbol{\omega}}\,\boldsymbol{I}_{S,K}
+  - \boldsymbol{I}_{S,K}\,\underbrace{\tilde{\boldsymbol{\omega}}\,\boldsymbol{\omega}_K}_{=\,\boldsymbol{0}}
+= \boldsymbol{\omega}_K \times \bigl(\boldsymbol{I}_{S,K}\,\boldsymbol{\omega}_K\bigr)
+\]
+
+\subsection{General Planar Motion}
+
+$\vec{\omega}=\begin{pmatrix}0\\0\\\omega\end{pmatrix}$, \; $\vec{r}_S=\begin{pmatrix}x\\y\\0\end{pmatrix}$
+
+Linear momentum: $m\ddot{x}=\sum F_{xi}$, \; $m\ddot{y}=\sum F_{yi}$
+
+Angular momentum about $S$: $I_{Szz}\dot{\omega}=\sum M_{Si}$
+
+\textbf{Procedure (rolling motion):}
+\begin{enumerate}\itemsep0pt
+  \item Define coordinates
+  \item Kinematics ($f=1$ due to rolling $\Rightarrow$ choose $\varphi$)
+  \item Free body diagram
+  \item Set up linear and angular momentum equations
+  \item Eliminate reaction forces $\Rightarrow$ equation of motion
+\end{enumerate}
+
+\subsection{Conservation of Linear and Angular Momentum}
+
+No external forces $\Rightarrow$ total momentum/angular momentum constant.
+
+Momentum: $m_1v_1+m_2v_2=m_1v_1'+m_2v_2'$\quad
+Angular mom.: $I_{P1}\omega_1=I_{P2}\omega_2$
+
+\subsection{Mass Moments of Inertia}
+
+$\ma{I}_Q=\begin{pmatrix}A&-F&-E\\-F&B&-D\\-E&-D&C\end{pmatrix}$
+
+$A=\int(y^2+z^2)\diff m$, \;
+$B=\int(x^2+z^2)\diff m$, \;
+$C=\int(x^2+y^2)\diff m$
+
+$D=\int yz\,\diff m$, \;
+$E=\int xz\,\diff m$, \;
+$F=\int xy\,\diff m$
+
+Radius of gyration $k$: $I=mk^2=\int s^2\diff m$ \quad Inertia modulus $\varrho=1/k=\sqrt{m/I}$
+
+\subsection{Principal Moments of Inertia and Principal Axes}
+
+Deviation moments equal zero:
+$\ma{I}_Q=\begin{pmatrix}A_0&0&0\\0&B_0&0\\0&0&C_0\end{pmatrix}$
+
+$\det(\ma{I}-\lambda\ma{E})=0$\quad $\Rightarrow$\quad $\lambda_1=A_0$, $\lambda_2=B_0$, $\lambda_3=C_0$
+
+\subsection{Change of Coordinate System}
+
+$\ma{I}_{Q,K}=m\ma{T}_{QS,K}+S_{KK'}\ma{I}_{S,K'}S^T_{KK'}$
+
+$\ma{T}_{QS}=\begin{pmatrix}b^2+c^2&-ab&-ca\\-ab&a^2+c^2&-bc\\-ca&-bc&a^2+b^2\end{pmatrix}$, \;
+$\vec{r}_{QS}=\begin{pmatrix}a\\b\\c\end{pmatrix}$
+
+\textbf{Special case 1 -- Huygens-Steiner (parallel axis theorem):} ($S_{KK'}=\ma{E}$)
+\begin{emphbox}
+$\ma{I}_{Q,K}=m\ma{T}_{QS}+\ma{I}_{S,K}$
+\end{emphbox}
+
+\textbf{Special case 2 -- planar rotation:} ($\vec{r}_{QS}=0$)
+By rotation by $\varphi_0$, $I_{xy}=0$ can be achieved:
+$\varphi_0=\tfrac{1}{2}\arctan\!\left(\tfrac{2I_{x'y'}}{I_{x'x'}-I_{y'y'}}\right)$
+
+
+\subsection{Gyroscope}
+
+$\vec{\omega}=\begin{pmatrix}\omega_x\\\omega_y\\\omega_z\end{pmatrix}$; \;
+$\ma{I}_P=\begin{pmatrix}A_0&0&0\\0&B_0&0\\0&0&C_0\end{pmatrix}$; \;
+$\vec{M}^a_P=\begin{pmatrix}M_x\\M_y\\M_z\end{pmatrix}$
+
+Substituted into the angular momentum theorem $\tfrac{d}{dt}\vec{L}=\ma{I}_P\dot{\vec{\omega}}+\vec{\omega}\times\ma{I}_P\vec{\omega}=\vec{M}^a_P$:
+
+\begin{emphbox}
+$A_0\dot{\omega}_x-(B_0-C_0)\omega_y\omega_z=M_x$\\
+$B_0\dot{\omega}_y-(C_0-A_0)\omega_x\omega_z=M_y$\hfill\textbf{Dyn. Euler equation}\\
+$C_0\dot{\omega}_z-(A_0-B_0)\omega_x\omega_y=M_z$
+\end{emphbox}
+
+\textbf{Torque-free gyroscope} ($\vec{M}^a_S=0$, $P=S$):
+$\tfrac{d}{dt}\vec{L}_S=0\Rightarrow\vec{L}_S=\mathrm{const.}$
+
+From the dyn. Euler equation:
+$\tfrac{1}{2}(A\omega_x^2+B\omega_y^2+C\omega_z^2)=\mathrm{const.}=T$
+
+\begin{tabular}{@{}l@{\;}|@{\;}c@{\;}|@{\;}l@{}}
+$(C{-}A)(C{-}B)$ & sign & Stability ($z$-axis)\\\hline
+$A{>}B{>}C$ or $B{>}A{>}C$ & $+$ & stable (smallest $I$)\\
+$B{>}C{>}A$ or $A{>}C{>}B$ & $-$ & unstable (interm.)\\
+$C{>}A{>}B$ or $C{>}B{>}A$ & $+$ & stable (largest $I$)\\
+\end{tabular}
+
+\textbf{Case I:} $(C-A)(C-B)>0$, gen. solution: $x(t)=a\cos(\mu t-\varphi)$ — \textbf{stable}
+
+\textbf{Case II:} $(C-A)(C-B)<0$, gen. solution: $x(t)=a\cosh(\mu t-\varphi)$ — \textbf{unstable}
+
+
+
+\textbf{Near-permanent rotations (nutations):}
+$\vec{\omega}_z=\begin{pmatrix}\tilde{\omega}_x\\\tilde{\omega}_y\\\omega_z+\tilde{\omega}_z\end{pmatrix}$, \; $\tilde{\omega}_x,\tilde{\omega}_y,\tilde{\omega}_z\ll\omega_z$
+$\Rightarrow\ddot{x}+\underbrace{\mu^2}_{\mathrm{const.}}x=0$
+
+\textbf{Important special case -- Symmetric gyroscope} ($A=B$):
+\begin{emphbox}
+$\tfrac{(C-A)^2}{A^2}\omega_z^2>0\quad\Rightarrow$
+the perm. rotation of a symm. gyroscope about its axis of symmetry is always stable.
+\end{emphbox}
+
+\subsection{Forced Gyroscopic Motion (Steady Precession)}
+
+Symmetric gyroscope ($A=B$) spinning with $\omega_e=\dot{\varphi}$ (eigen-spin) about symmetry axis, subject to applied moment $\vec{M}^a$:
+\begin{emphbox}
+$\omega_{Pr}=\dfrac{M^a}{C\,\omega_e}$
+\end{emphbox}
+Direction: $\vec{\omega}_{Pr}\perp\vec{M}^a$ (\textbf{precession paradox} -- gyro moves perpendicular to applied torque).\\
+The angular momentum $\vec{L}=C\omega_e\vec{e}_{sym}$ is ``steered'' by $\vec{M}^a$:
+$\vec{M}^a=\tfrac{d\vec{L}}{dt}=\vec{\omega}_{Pr}\times\vec{L}$\\
+\textbf{Condition for validity:} $\omega_{Pr}\ll\omega_e$ (fast spin approximation).
+
+
+
+
+
+\subsection{Work and Energy Theorem}
+
+\textbf{Kinetic energy of a rigid body:}
+
+$T=\underbrace{\tfrac{1}{2}mv_{OS}^2}_{\mathrm{Translation}}+\underbrace{\tfrac{1}{2}\vec{\omega}\cdot\ma{I}_S\cdot\vec{\omega}}_{\mathrm{Rotation}}$
+
+Special case 1 ($Q=S$, no coupling term): $T=\tfrac{1}{2}mv_{OS}^2+\tfrac{1}{2}\vec{\omega}\cdot\ma{I}_S\cdot\vec{\omega}$
+
+Special case 2 (planar motion about inst. centre, $v_{OQ}=0$): $T=\tfrac{1}{2}\vec{\omega}\cdot\ma{I}_S\cdot\vec{\omega}$
+
+\begin{emphbox}
+\textbf{Work theorem:} $T_2-T_1=W_{12}$
+\end{emphbox}
+
+\textbf{Gravitational potential:} $V_{\mathrm{grav}}=mgz$
+
+\textbf{Spring force:} $W_{12}=\int_{x_1}^{x_2}(-cx)\diff x=\tfrac{1}{2}c(x_2^2-x_1^2)$
+\begin{emphbox}
+$V_{\mathrm{spring}}=\tfrac{1}{2}cx^2$
+\end{emphbox}
+
+\textbf{Conservative system:} $W_{12}=-(V_2-V_1)$
+\begin{emphbox}
+\textbf{Conservation of energy:} $T_1+V_1=T_2+V_2=\mathrm{const.}$
+\end{emphbox}
+
+The energy theorem is most useful for conservative systems with one DOF, as it saves one integration compared to the momentum theorem.
+
+

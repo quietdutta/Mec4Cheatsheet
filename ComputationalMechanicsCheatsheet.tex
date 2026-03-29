@@ -1,0 +1,89 @@
+% ============================================================
+% Mechanics IV – FS  |  LaTeX4EI Cheat Sheet
+% ============================================================
+\documentclass[english, color, landscape]{latex4ei/latex4ei_sheet}
+
+% Compatibility shim for old \atop usages (replaces \atop by \genfrac)
+\makeatletter
+\providecommand\atop{\genfrac{}{}{0pt}{}}
+\makeatother
+
+% Use Latin Modern Sans (LMSans...) for text while keeping math unchanged.
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing, patterns, arrows.meta, calc, positioning}
+\usepackage{pgfplots}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\pgfplotsset{compat=1.18}
+\lstset{
+  language=Matlab,
+  basicstyle=\ttfamily\fontsize{4.6pt}{5.4pt}\selectfont,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{orange!80!black},
+  numbers=none,
+  breaklines=true,
+  frame=none,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+}
+% Improve math rendering at the custom tiny body size used in this sheet.
+\DeclareMathSizes{5.4}{5.4}{5}{5}
+\tikzset{
+  vvec/.style={-Latex, thick},
+  gvec/.style={-Latex, thick, green!50!black},
+  rvec/.style={-Latex, thick, red!70!black},
+  aux/.style={gray!60, thin},
+}
+
+
+
+% Blank placeholder for diagrams/plots that will be added later.
+\newcommand{\diagplaceholder}[2][\linewidth]{%
+  \fbox{%
+    \parbox[c][\dimexpr#2+0.46cm\relax][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{\mbox{}}%
+  }%
+}
+
+% Remove the latex4ei logo from the title
+\renewcommand{\fstitle}[1]{%
+  \vspace{-6mm}%
+  \begin{center}
+    {\Huge\bfseries #1}\\[1mm]
+  \end{center}
+}
+
+\title{Mechanics IV}
+\author{Anirban Dutta}
+\myemail{anirban.dutta@tuhh.de}
+\mywebsite{www.google.de}
+\mydate{2025}
+
+% Override footer
+\fancyfoot[L]{Remember to check Steiner, SUVAT, GPE, direction of angular velocity may differ diagram from real}
+
+\begin{document}
+\maketitle
+% Slightly smaller body text, with a touch more leading to avoid a cramped feel.
+\fontsize{5.4pt}{6.2pt}\selectfont
+% Tighten math operator/relation spacing a bit for tiny-size readability.
+\thinmuskip=2mu
+\medmuskip=3mu plus 1mu minus 1mu
+\thickmuskip=4mu plus 1.5mu minus 1mu
+
+\input{sections/sec_mathematical_foundations}
+\input{sections/sec_ode_classification}
+\input{sections/sec_oscillations}
+\input{sections/sec_oscillations_finite_dof}
+\input{sections/sec_principles_of_mechanics}
+\input{sections/sec_kinematics}
+\input{sections/sec_kinetics}
+\input{sections/sec_multibody_dynamics}
+\input{sections/sec_continuum_fem}
+\input{sections/sec_matlab}
+\input{sections/sec_past_papers}
+
+\end{document}

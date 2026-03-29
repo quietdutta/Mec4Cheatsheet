@@ -1,0 +1,106 @@
+% ============================================================
+\section{Impact Problems}
+% ============================================================
+
+\subsection{Assumptions of Impact Theory}
+\begin{enumerate}\itemsep0pt
+  \item The bodies are assumed to be rigid.
+  \item The impact duration is very short; impact forces are very large.
+  \item During impact, the \emph{position} is preserved, but not the \emph{velocity}.
+  \item Applied forces during the impact duration are neglected.
+\end{enumerate}
+The neglect of forces does \emph{not} apply to bearing reactions.
+
+\subsection{Classification of Impact}
+\includegraphics[width=\linewidth]{img/impacts}
+\begin{itemize}\itemsep0pt
+  \item \textbf{Central impact:} Centres of mass lie on the impact normal $\vec{n}$, otherwise eccentric impact.
+  \item \textbf{Direct impact:} Relative velocity vector has no tangential component, otherwise oblique impact.
+  \item \textbf{Smooth impact:} Impact forces only in $\vec{n}$-direction ($F_T=0$), otherwise rough impact.
+  \item  a) is straight, central impact; b) is oblique, centric impact; c) is oblique, eccentric impact.
+\end{itemize}
+
+
+\subsection{Governing Equations for the Planar Case}
+
+\textbf{Integral linear momentum} in $n$- and $t$-direction (+ body II):
+\begin{emphbox}
+$m^I(v^I_{N1}-v^I_{N0})=\sum\Delta p_n$\\
+$m^I(v^I_{T1}-v^I_{T0})=\sum\Delta p_t$
+\end{emphbox}
+
+\textbf{Integral angular momentum:}
+\begin{emphbox}
+$I^I(\omega^I_1-\omega^I_0)=\sum\Delta p\cdot\ell$
+\end{emphbox}
+
+$I_{\mathrm{impact}}=I_S+mr^2$, \quad $\ell$: moment arm to impact point
+
+\textbf{Balance equations:}
+$m^I v^I_{N1}+m^{II}v^{II}_{N1}=m^I v^I_{N0}+m^{II}v^{II}_{N0}$
+
+$J^I_P\omega^I_1+J^{II}\omega^{II}_1=J^I_P\omega^I_0+J^{II}\omega^{II}_0$
+
+\subsection{Coefficient of Restitution}
+
+\textbf{Newton's impact hypothesis:}
+\begin{emphbox}
+$\varepsilon=-\tfrac{v^{II}_{N1}-v^I_{N1}}{v^{II}_{N0}-v^I_{N0}}=\tfrac{v^I_{N1}-v^{II}_{N1}}{v^{II}_{N0}-v^I_{N0}}\qquad 0\le\varepsilon\le 1$
+\end{emphbox}
+
+\begin{tablebox}{ll}
+$\varepsilon=1$ & elastic impact: no energy loss, $T_0=T_1$\\
+$0<\varepsilon<1$ & partially plastic impact: $T_1<T_0$\\
+$\varepsilon=0$ & plastic impact: maximum energy loss\\
+\end{tablebox}
+
+\subsection{Centre of Impact}
+
+Impact point at distance $a^*$ from support $O$ without support reactions:
+\begin{emphbox}
+$a^*=\tfrac{I^O}{Ms}=\tfrac{I^C+Ms^2}{Ms}$
+\end{emphbox}
+
+Homogeneous rod: $a^*=\tfrac{2}{3}\ell$
+
+\subsection{Tangential Direction}
+
+\textbf{Case 1 (Smooth):} $p_T=0$; tangential velocity at contact point does not change.
+
+\textbf{Case 2 (Rough, full sticking):}
+$v^{AI}_{1T}=v^{AII}_{1T}$, \quad
+$\vec{v}^{Ai}_1=\vec{v}^i_1+\vec{\omega}^i_1\times\vec{\varrho}^i=\begin{pmatrix}v^{Ai}_{1N}\\v^{Ai}_{1T}\\0\end{pmatrix}$
+
+
+\subsection{Recipe for Impact Problems}
+\begin{cookbox}{Recipe}
+  \item Classify the impact
+  \item Free body diagram; determine impact normal \& contact plane; define coordinate system $(n,t)$
+  \item Draw impulse forces $\Delta p$ (at impact point and at supports if applicable)
+  \item Define positive direction of motion
+  \item Set up linear and angular momentum equations (integrated form)
+  \item Apply impact hypothesis (normal direction at contact point)
+  \item State kinematic constraints
+  \item Solve
+\end{cookbox}
+
+\subsection{Energy in Impact}
+
+Direct, central impact:
+$v^I_1=\tfrac{1}{2}v^I_0(1-\varepsilon)$, \quad $v^{II}_1=\tfrac{1}{2}v^I_0(1+\varepsilon)$
+
+$T_0=\tfrac{1}{2}m(v^I_0)^2$, \quad $T_1=\tfrac{1}{4}m(v^I_0)^2[1+\varepsilon^2]$
+
+$\Delta T=T_0-T_1=\tfrac{1}{4}(v^I_0)^2[1-\varepsilon^2]$ \quad
+$\tfrac{\Delta T}{T_0}=\tfrac{1-\varepsilon^2}{2}$
+
+\begin{tablebox}{c|ccc|c}
+$\varepsilon$ & $v^I_1$ & $v^{II}_1$ & & $\Delta T/T_0$\\\hline
+$1$ & $0$ & $v^I_0$ & & $0$\\
+$0.5$ & $\tfrac{1}{4}v^I_0$ & $\tfrac{3}{4}v^I_0$ & & $0.375$\\
+$0$ & $\tfrac{1}{2}v^I_0$ & $\tfrac{1}{2}v^I_0$ & & $0.5$\\
+\end{tablebox}
+
+$\Delta T=T_0-T_1=E^I_{\mathrm{kin},0}-(E^I_{\mathrm{kin},1}+E^{II}_{\mathrm{rot},1})$
+
+$E_{\mathrm{kin}}=\tfrac{1}{2}mv^2$ \qquad $E_{\mathrm{rot}}=\tfrac{1}{2}I\omega^2$

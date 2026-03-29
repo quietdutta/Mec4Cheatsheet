@@ -1,0 +1,188 @@
+% ============================================================
+\section{Multibody Dynamics (MBD)}
+% ============================================================
+
+\subsection{Modelling Process}
+
+\textbf{3 steps:} Technical System $\xrightarrow{\text{(1)}}$ Mechanical model (MBS/FE/CS)
+$\xrightarrow{\text{(2)}}$ EOM $\xrightarrow{\text{(3)}}$ Motions, loads, \ldots
+
+\begin{tablebox}{p{0.10\columnwidth}p{0.86\columnwidth}}
+\textbf{MBS} & Rigid bodies (inertia); massless coupling elements (spring, damper) do \emph{not} restrict DOF; ideal binding elements (bar, bearing) \emph{restrict} DOF; often nonlinear\\
+\textbf{FEM} & Internal loads; deformable bodies built from finite elements + nodes; massive elements with prescribed deformation modes\\
+\textbf{KOS} & Continuous mass/stiffness; simple geometries; decomposes into subsystems\\
+\textbf{FMBS} & Rigid + elastic bodies: MBS+KOS or MBS+FE\\
+\end{tablebox}
+
+
+\subsection{Kinematics of a Rigid Body}
+
+Position of point $P$ (body-fixed frame $K'$, inertial frame $K$):
+\begin{emphbox}
+$\vec{r}_{OP,K}(t)=\vec{r}_{OO',K}(t)+\ma{S}_{KK'}(t)\,\vec{r}_{O'P,K'}$
+\end{emphbox}
+\textbf{Velocity} (with CoM $S$): $\vec{v}_{OP,K}=\vec{v}_{OS,K}+\vec{\omega}_{KK'}\times\vec{r}_{SP,K}$
+
+\textbf{Acceleration:}
+\begin{emphbox}
+$\vec{a}_{OP}=\vec{a}_{OS}+\dot{\vec{\omega}}\times\vec{r}_{SP}+\vec{\omega}\times(\vec{\omega}\times\vec{r}_{SP})$
+\end{emphbox}
+$\vec{r}_{OS},\,\vec{v}_{OS},\,\ma{S},\,\vec{\omega},\,\dot{\vec{\omega}},\,\vec{a}_{OS}$ uniquely describe the state.
+
+\textbf{Angular velocity — 2 methods:}
+\begin{enumerate}\itemsep0pt
+  \item Add components of elementary rotations (watch coordinate system!)
+  \item Form full rotation matrix $\ma{S}_{KK'}$, compute skew-symmetric tensor:\\
+  $\tilde{\ma{\omega}}=\dot{\ma{S}}_{KK'}\ma{S}_{KK'}^T
+  =\begin{pmatrix}0&-a_3&a_2\\a_3&0&-a_1\\-a_2&a_1&0\end{pmatrix}
+  \xrightarrow{\text{Rösselsprung}}\vec{\omega}=\begin{pmatrix}a_1\\a_2\\a_3\end{pmatrix}$
+\end{enumerate}
+
+
+\subsection{Holonomic MBS — Jacobi Matrices}
+
+$f$ generalised coordinates $\vec{y}=[y_1,\ldots,y_f]^T$; $p$ bodies:
+\begin{emphbox}
+$\vec{r}_i=\vec{r}_i(\vec{y},t),\quad \ma{S}_i=\ma{S}_i(\vec{y},t),\quad i=1(1)p$
+\end{emphbox}
+
+\textbf{Velocity} (chain rule):
+\begin{emphbox}
+$\vec{v}_i=\underbrace{\dfrac{\partial\vec{r}_i}{\partial\vec{y}}}_{\ma{J}_{Ti}}\dot{\vec{y}}
++\underbrace{\dfrac{\partial\vec{r}_i}{\partial t}}_{\bar{\vec{v}}_i}
+=\ma{J}_{Ti}\dot{\vec{y}}+\bar{\vec{v}}_i$
+\end{emphbox}
+
+$\ma{J}_{Ti}\in\mathbb{R}^{3\times f}$: Jacobi matrix of translation.
+$\bar{\vec{v}}_i$: local velocity (only nonzero for rheonomous/time-explicit constraints).
+
+$\ma{J}_{Ti}=\dfrac{\partial\vec{r}_i}{\partial\vec{y}}=
+\begin{bmatrix}
+\tfrac{\partial r_{xi}}{\partial y_1}&\cdots&\tfrac{\partial r_{xi}}{\partial y_f}\\[2pt]
+\tfrac{\partial r_{yi}}{\partial y_1}&\cdots&\tfrac{\partial r_{yi}}{\partial y_f}\\[2pt]
+\tfrac{\partial r_{zi}}{\partial y_1}&\cdots&\tfrac{\partial r_{zi}}{\partial y_f}
+\end{bmatrix}$
+
+\textbf{Angular velocity:} (first determine via elementary rotations, then re-sort)
+\begin{emphbox}
+$\vec{\omega}_i(\vec{y},\dot{\vec{y}},t)=\ma{J}_{Ri}\dot{\vec{y}}+\bar{\vec{\omega}}_i$
+\end{emphbox}
+$\ma{J}_{Ri}\in\mathbb{R}^{3\times f}$: Jacobi matrix of rotation.\quad
+$\bar{\vec{\omega}}_i$: local angular velocity.
+
+\textbf{Acceleration} ($\bar{\vec{a}}_i$ nonzero even for scleronomous constraints):
+\begin{emphbox}
+$\vec{a}_i=\ma{J}_{Ti}\ddot{\vec{y}}+\underbrace{\dot{\ma{J}}_{Ti}\dot{\vec{y}}+\dot{\bar{\vec{v}}}_i}_{\bar{\vec{a}}_i}
+\qquad
+\vec{\alpha}_i=\ma{J}_{Ri}\ddot{\vec{y}}+\underbrace{\dot{\ma{J}}_{Ri}\dot{\vec{y}}+\dot{\bar{\vec{\omega}}}_i}_{\bar{\vec{\alpha}}_i}$
+\end{emphbox}
+
+\textbf{Virtual displacement / rotation:}
+$\delta\vec{r}_i=\ma{J}_{Ti}\,\delta\vec{y}$\qquad$\delta\vec{s}_i=\ma{J}_{Ri}\,\delta\vec{y}$
+
+
+\subsection{Kinetic Foundations}
+
+Force split: $\vec{f}_i=\vec{f}_i^r+\vec{f}_i^e$ (reaction + applied)
+\begin{tablebox}{p{0.12\columnwidth}p{0.84\columnwidth}}
+P & position-dependent only: gravity $mg$, spring $c\ell$\\
+PD & also velocity-dependent: damper $d\dot{\ell}$; spring+damper parallel\\
+PID & also state $\vec{w}$-dependent: spring+damper series\\
+\end{tablebox}
+Inertia tensor in body-fixed frame: $\ma{I}'=\mathrm{const}$
+
+In inertial frame: $\ma{I}(t)=\ma{S}(t)\,\ma{I}'\,\ma{S}^T(t)$
+
+Impulse: $m_i\vec{a}_i=\vec{f}_i^e+\vec{f}_i^r$\quad
+Angular mom.: $\ma{I}_i\vec{\alpha}_i+\tilde{\vec{\omega}}_i\ma{I}_i\vec{\omega}_i=\vec{\ell}_i^e+\vec{\ell}_i^r$
+
+
+\subsection{Full EOM for Holonomic MBS}
+
+Virtual work / D'Alembert with Jacobi matrices:
+\begin{emphbox}
+$\ma{M}(\vec{y},t)\ddot{\vec{y}}+\vec{k}(\vec{y},\dot{\vec{y}},t)=\vec{q}(\vec{y},\dot{\vec{y}},t)$
+\end{emphbox}
+
+\textbf{Generalised mass matrix} (\emph{always} symmetric, pos.\ def.):
+\begin{emphbox}
+$\ma{M}=\sum_{i=1}^{p}\bigl[\ma{J}_{Ti}^T m_i\,\ma{J}_{Ti}+\ma{J}_{Ri}^T\ma{I}_i\ma{J}_{Ri}\bigr]$
+\end{emphbox}
+
+\textbf{Generalised Coriolis/centrifugal/gyroscopic vector:}
+\begin{emphbox}
+$\vec{k}=\sum_{i=1}^{p}\bigl[\ma{J}_{Ti}^T m_i\bar{\vec{a}}_i+\ma{J}_{Ri}^T\ma{I}_i\bar{\vec{\alpha}}_i+\ma{J}_{Ri}^T\tilde{\vec{\omega}}_i\ma{I}_i\vec{\omega}_i\bigr]$
+\end{emphbox}
+
+\textbf{Generalised applied force vector:}
+\begin{emphbox}
+$\vec{q}=\sum_{i=1}^{p}\bigl[\ma{J}_{Ti}^T\vec{f}_i^e+\ma{J}_{Ri}^T\vec{\ell}_i^e\bigr]$
+\end{emphbox}
+
+
+\subsection{Linearisation about a Reference Motion}
+
+Let $\vec{y}(t)=\vec{y}_s(t)+\vec{\eta}(t)$ (nominal $\vec{y}_s$ + small perturbation $\vec{\eta}$).
+Taylor-expand $\ma{M}$, $\vec{k}$, $\vec{q}$; neglect quadratic terms $\Rightarrow$
+
+\begin{emphbox}
+$\ma{M}(t)\ddot{\vec{\eta}}+\ma{P}(t)\dot{\vec{\eta}}+\ma{Q}(t)\vec{\eta}=\vec{h}(t)$
+\end{emphbox}
+
+\begin{tablebox}{p{0.12\columnwidth}p{0.84\columnwidth}}
+$\ma{M}(t)$ & $=\ma{M}(\vec{y}_s,t)$\\[2pt]
+$\ma{P}(t)$ & $=\left.\dfrac{\partial\vec{k}}{\partial\dot{\vec{y}}}\right|_{\vec{y}_s,\dot{\vec{y}}_s}
+              -\left.\dfrac{\partial\vec{q}}{\partial\dot{\vec{y}}}\right|_{\vec{y}_s,\dot{\vec{y}}_s}$\\[6pt]
+$\ma{Q}(t)$ & $=\left.\dfrac{\partial\ma{M}}{\partial\vec{y}}\right|_{\vec{y}_s}\!\ddot{\vec{y}}_s
+              +\left.\dfrac{\partial\vec{k}}{\partial\vec{y}}\right|_{\vec{y}_s,\dot{\vec{y}}_s}
+              -\left.\dfrac{\partial\vec{q}}{\partial\vec{y}}\right|_{\vec{y}_s,\dot{\vec{y}}_s}$\\[6pt]
+$\vec{h}(t)$ & $=\vec{q}_0-\vec{k}_0-\ma{M}_0\ddot{\vec{y}}_s$\\
+\end{tablebox}
+
+\textbf{Linearisation about constant equilibrium}
+($\vec{y}_s=\mathrm{const}$, $\dot{\vec{y}}_s=\ddot{\vec{y}}_s=\vec{0}$, so $\ma{M},\ma{P},\ma{Q}$ are constant):
+\begin{emphbox}
+$\ma{M}\ddot{\vec{\eta}}+\ma{P}\dot{\vec{\eta}}+\ma{Q}\vec{\eta}=\vec{h}$
+\end{emphbox}
+\begin{tablebox}{ll}
+$\ma{P}=\left.\dfrac{\partial\vec{k}}{\partial\dot{\vec{y}}}\right|_{\vec{y}_s}
+        -\left.\dfrac{\partial\vec{q}}{\partial\dot{\vec{y}}}\right|_{\vec{y}_s}$ & (const.)\\[6pt]
+$\ma{Q}=\left.\dfrac{\partial\vec{k}}{\partial\vec{y}}\right|_{\vec{y}_s}
+        -\left.\dfrac{\partial\vec{q}}{\partial\vec{y}}\right|_{\vec{y}_s}$ & (const.)\\[4pt]
+$\vec{h}=\vec{q}(\vec{y}_s,\vec{0})-\vec{k}(\vec{y}_s,\vec{0})$ & \\
+\end{tablebox}
+
+\textbf{Matrix decomposition} ($\ma{P}=\ma{D}+\ma{G}$,\; $\ma{Q}=\ma{K}+\ma{N}$):
+\begin{emphbox}
+$\ma{D}=\ma{D}^T=\tfrac{1}{2}(\ma{P}+\ma{P}^T)$ \quad\text{(damping, symm.)}\\
+$\ma{G}=-\ma{G}^T=\tfrac{1}{2}(\ma{P}-\ma{P}^T)$ \quad\text{(gyroscopic, skew)}\\
+$\ma{K}=\ma{K}^T=\tfrac{1}{2}(\ma{Q}+\ma{Q}^T)$ \quad\text{(stiffness, symm.)}\\
+$\ma{N}=-\ma{N}^T=\tfrac{1}{2}(\ma{Q}-\ma{Q}^T)$ \quad\text{(circulatory, skew)}
+\end{emphbox}
+
+In most cases $\ma{G}=\ma{N}=\vec{0}$:
+\begin{emphbox}
+$\ma{M}\ddot{\vec{\eta}}+\ma{D}\dot{\vec{\eta}}+\ma{K}\vec{\eta}=\vec{h}$ \quad(coupled oscillator, Sec.~3)
+\end{emphbox}
+
+
+\subsection{State-Space Form}
+
+For holonomic MBS (no PID-forces). State vector:
+\begin{emphbox}
+$\vec{x}=\begin{bmatrix}\vec{x}_1\\\vec{x}_2\end{bmatrix}=\begin{bmatrix}\vec{y}\\\dot{\vec{y}}\end{bmatrix}
+\;\Rightarrow\;
+\dot{\vec{x}}=\begin{bmatrix}\vec{x}_2\\\ma{M}^{-1}(\vec{q}-\vec{k})\end{bmatrix}=\vec{f}(\vec{x},\vec{u},t)$
+\end{emphbox}
+$\vec{u}$: inputs (excitation);\quad $\vec{x}(t_0)=\vec{x}_0=[\vec{y}_0;\,\dot{\vec{y}}_0]^T$
+
+\textbf{Linearised state-space form}
+(from $\ma{M}\ddot{\vec{\eta}}+\ma{P}\dot{\vec{\eta}}+\ma{Q}\vec{\eta}=\vec{h}$,
+let $\vec{x}_1=\vec{\eta}$, $\vec{x}_2=\dot{\vec{\eta}}$):
+\begin{emphbox}
+$\begin{bmatrix}\dot{\vec{x}}_1\\\dot{\vec{x}}_2\end{bmatrix}=
+\underbrace{\begin{bmatrix}\ma{0}&\ma{E}\\-\ma{M}^{-1}\ma{Q}&-\ma{M}^{-1}\ma{P}\end{bmatrix}}_{\text{System matrix }\ma{A}}
+\begin{bmatrix}\vec{x}_1\\\vec{x}_2\end{bmatrix}+
+\underbrace{\begin{bmatrix}\ma{0}\\\ma{M}^{-1}\end{bmatrix}}_{\ma{B}}\vec{h}$
+\end{emphbox}
+Linear time-(in)variant ODE $\Rightarrow$ basis for control theory.

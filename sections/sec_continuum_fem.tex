@@ -1,0 +1,261 @@
+% ============================================================
+\section{Continuum Mechanics \& FEM}
+% ============================================================
+
+\subsection{Linear Continuum Mechanics}
+
+\textbf{Strain tensor} (small deformations, symmetric):
+\begin{emphbox}
+$\ma{\varepsilon}=\tfrac{1}{2}\!\left(\dfrac{\partial\vec{u}}{\partial\vec{x}}
++\left(\dfrac{\partial\vec{u}}{\partial\vec{x}}\right)^{\!T}\right),
+\quad \varepsilon_{ij}=\varepsilon_{ji}$
+\end{emphbox}
+Voigt (Nye) vector: $\vec{\varepsilon}=[\varepsilon_{xx},\varepsilon_{yy},\varepsilon_{zz},
+2\varepsilon_{xy},2\varepsilon_{xz},2\varepsilon_{yz}]^T$
+
+\textbf{Cauchy stress:} $\vec{t}=\ma{\sigma}\vec{n}$;\quad symmetric $\sigma_{ij}=\sigma_{ji}$
+
+\textbf{Equilibrium} (strong form): $\ma{D}^T\vec{\sigma}+\vec{f}=\vec{0}$
+
+\textbf{Material law} (isotropic, linear elastic, 3-D, $\vec{\sigma}=\ma{C}\vec{\varepsilon}$):
+\[\resizebox{\linewidth}{!}{$\displaystyle
+\ma{C}=\frac{E}{(1+\nu)(1-2\nu)}
+\begin{pmatrix}
+1{-}\nu&\nu&\nu&0&0&0\\
+\nu&1{-}\nu&\nu&0&0&0\\
+\nu&\nu&1{-}\nu&0&0&0\\
+0&0&0&\tfrac{1{-}2\nu}{2}&0&0\\
+0&0&0&0&\tfrac{1{-}2\nu}{2}&0\\
+0&0&0&0&0&\tfrac{1{-}2\nu}{2}
+\end{pmatrix}$}\]
+
+\textbf{Plane stress} ($\sigma_{xz}=\sigma_{yz}=\sigma_z=0$, thin plate in-plane):
+\begin{emphbox}
+$\begin{pmatrix}\sigma_x\\\sigma_y\\\tau_{xy}\end{pmatrix}
+=\dfrac{E}{1-\nu^2}
+\begin{pmatrix}1&\nu&0\\\nu&1&0\\0&0&\frac{1-\nu}{2}\end{pmatrix}
+\begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}$
+\end{emphbox}
+
+\textbf{Plane strain} ($\varepsilon_{xz}=\varepsilon_{yz}=\varepsilon_z=0$, thick body):
+\begin{emphbox}
+$\begin{pmatrix}\sigma_x\\\sigma_y\\\tau_{xy}\end{pmatrix}
+=\dfrac{E}{(1+\nu)(1-2\nu)}
+\begin{pmatrix}1{-}\nu&\nu&0\\\nu&1{-}\nu&0\\0&0&\frac{1-2\nu}{2}\end{pmatrix}
+\begin{pmatrix}\varepsilon_x\\\varepsilon_y\\\gamma_{xy}\end{pmatrix}$
+\end{emphbox}
+
+\textbf{2-D differential operator} (plane stress/strain):
+$\ma{D}=\begin{pmatrix}\partial/\partial x&0\\0&\partial/\partial y\\\partial/\partial y&\partial/\partial x\end{pmatrix}$
+
+
+\subsection{Finite Element Method (FEM)}
+
+\textbf{Weak form} (Galerkin / virtual work; needs only 1st derivatives):
+\begin{emphbox}
+$\displaystyle\int_\Omega\vec{\varepsilon}^T(\vec{u})\,\ma{C}\,\vec{\varepsilon}(\vec{w})\,d\Omega
+=\int_\Gamma\vec{w}^T\vec{t}\,d\Gamma+\int_\Omega\vec{w}^T\vec{f}\,d\Omega$
+\end{emphbox}
+
+\textbf{Discretisation:}
+$\vec{u}\approx\ma{N}(\vec{x})\,\vec{u}_F$,\quad
+$\vec{\varepsilon}=\ma{D}\vec{u}\approx\underbrace{\ma{D}\ma{N}}_{=:\,\ma{B}}\,\vec{u}_F$
+
+\textbf{Element stiffness \& load:}
+\begin{emphbox}
+$\ma{K}^e_F=\displaystyle\int_{\Omega_e}\ma{B}^T\ma{C}\ma{B}\,h\,dA$\qquad
+$\vec{h}^e_F=\displaystyle\int_{\Gamma_e}\ma{N}^T\vec{t}\,ds+\int_{\Omega_e}\ma{N}^T\vec{f}\,h\,dA$
+\end{emphbox}
+
+\textbf{Global assembly} ($\mathcal{A}$ = scatter/add over all elements):
+\begin{emphbox}
+$\ma{K}_F=\bigcup_{e=1}^{n_e}\ma{K}^e_F,\quad
+\vec{h}_F=\bigcup_{e=1}^{n_e}\vec{h}^e_F
+\;\Rightarrow\;
+\ma{K}_F\,\vec{u}_F=\vec{h}_F$
+\end{emphbox}
+
+\textbf{Linear 1-D shape functions} (element $[x_1,x_2]$, length $\ell_e$):
+\begin{emphbox}
+$N_1=\dfrac{x_2-x}{\ell_e},\quad N_2=\dfrac{x-x_1}{\ell_e},\quad N_1+N_2=1$
+\end{emphbox}
+
+\textbf{Isoparametric element} (local coord.\ $\xi\in[-1,1]$):
+$N_1=\tfrac{1}{2}(1-\xi)$,\; $N_2=\tfrac{1}{2}(1+\xi)$,\; $dx=J\,d\xi$,\; $J=\tfrac{\ell_e}{2}$
+
+Numerical integration (Gauss): $\int_{-1}^{1}f(\xi)\,d\xi\approx\sum_g w_g f(\xi_g)$
+
+\textbf{Gauss points \& weights} on $\xi\in[-1,1]$ (exact for deg $\leq 2p{-}1$):
+\begin{tablebox}{cp{0.30\columnwidth}p{0.28\columnwidth}l}
+$p$ & Points $\xi_i$ & Weights $w_i$ & Exact \\\hline
+1 & $\xi_1=0$ & $w_1=2$ & deg $\leq 1$\\
+2 & $\xi_{1,2}=\pm\tfrac{1}{\sqrt{3}}$ & $w_{1,2}=1$ & deg $\leq 3$\\
+3 & $\xi_1{=}{-}\sqrt{\tfrac{3}{5}}$, $\xi_2{=}0$, $\xi_3{=}\sqrt{\tfrac{3}{5}}$
+  & $w_{1,3}=\tfrac{5}{9}$, $w_2=\tfrac{8}{9}$ & deg $\leq 5$\\
+\end{tablebox}
+
+\textbf{2-D (Q4)}: tensor product of 1-D rule; $p=2$ per direction $\Rightarrow$ $2{\times}2=4$ points
+$(\xi_g,\eta_g)=\bigl(\pm\tfrac{1}{\sqrt{3}},\pm\tfrac{1}{\sqrt{3}}\bigr)$, $w_g=1$ each:
+\begin{emphbox}
+$\ma{K}^e\approx\displaystyle\sum_{g=1}^{4}\ma{B}^T(\xi_g)\,\ma{C}\,\ma{B}(\xi_g)\,h\,\det(\ma{J}^e(\xi_g))\cdot w_g$
+\end{emphbox}
+
+\begin{minipage}{\columnwidth}
+\begin{cookbox}{FEM Procedure}
+\item Mesh $\Omega$ into elements $\Omega_e$
+\item Choose shape functions $\ma{N}^e$; form $\ma{B}^e=\ma{D}\ma{N}^e$
+\item Compute $\ma{K}^e_F$, $\vec{h}^e_F$ element-by-element
+\item Assemble global $\ma{K}_F$, $\vec{h}_F$
+\item Apply BCs: Dirichlet (prescribed $\vec{u}$); Neumann (prescribed $\vec{t}$, enters $\vec{h}_F$)
+\item Solve $\ma{K}_F\vec{u}_F=\vec{h}_F$ for nodal displacements
+\item Recover stresses: $\vec{\sigma}=\ma{C}\ma{B}\vec{u}_F$
+\end{cookbox}
+\end{minipage}
+
+\textbf{Dynamic FEM} (structural dynamics): replace equilibrium with
+\begin{emphbox}
+$\ma{M}_F\ddot{\vec{u}}_F+\ma{D}_F\dot{\vec{u}}_F+\ma{K}_F\vec{u}_F=\vec{h}_F(t)$
+\end{emphbox}
+$\ma{M}_F=\bigcup_e\int_{\Omega_e}\rho\ma{N}^T\ma{N}\,h\,dA$\quad(consistent mass matrix)
+
+
+% ---- Block A: FDM ----
+\subsection{Finite Difference Method (FDM) — Elastic Bar}
+
+\noindent\parbox[t]{.44\linewidth}{\includegraphics[width=\linewidth]{img/fdm}}%
+\parbox[t]{.54\linewidth}{\textbf{BVP:} $EAu''(x)+q(x)=0$, $x\in[0,L]$\\
+BCs: Dirichlet $u(0){=}\alpha$, $u(L){=}\beta$ or Neumann $u'(0){=}\alpha$.\\
+Central diff.\ quotients ($\mathcal{O}(h^2)$):}
+\begin{emphbox}
+$u'_i\approx\dfrac{u_{i+1}-u_{i-1}}{2h},\quad
+u''_i\approx\dfrac{u_{i-1}-2u_i+u_{i+1}}{h^2}$
+\end{emphbox}
+
+Forward $\mathcal{O}(h)$: $u'_0\approx(u_1-u_0)/h$;\quad
+Backward: $u'_m\approx(u_m-u_{m-1})/h$
+
+\textbf{Assembled system} (Dirichlet both ends, $m$ inner nodes):
+\[
+\frac{EA}{h^2}
+\begin{pmatrix}
+h^2 & & & & \\
+1 & -2 & 1 & & \\
+& \ddots & \ddots & \ddots & \\
+& & 1 & -2 & 1 \\
+& & & & h^2
+\end{pmatrix}
+\vec{u}=
+\begin{pmatrix}EA\alpha\\-q_1\\\vdots\\-q_m\\EA\beta\end{pmatrix}
+\]
+
+\textbf{Neumann BC} $u'(0)=\alpha$ — phantom node ($\mathcal{O}(h^2)$):
+introduce ghost node $u_{-1}$, enforce BC $\Rightarrow$ modify row 0:
+\begin{emphbox}
+$\dfrac{-2u_0+2u_1}{h}=2\alpha-\dfrac{h}{EA}q_0$
+\end{emphbox}
+
+2nd-order 1-sided: $(-3u_0+4u_1-u_2)/(2h)=\alpha$
+
+\textbf{Error:} central diff.\ $\Rightarrow$ $\|E\|_\infty\sim\mathcal{O}(h^2)$;\quad
+halve $h$ $\Rightarrow$ error $\times\tfrac{1}{4}$.
+
+
+% ---- Block B: Bar / Truss FEM ----
+\subsection{Bar / Truss FEM Element}
+
+\noindent\parbox[t]{.44\linewidth}{\includegraphics[width=\linewidth]{img/tut1}}%
+\parbox[t]{.54\linewidth}{\textbf{Local stiffness} ($\xi\in[-1,1]$, length $L^e$):\\
+$\ma{K}^e\vec{u}^e=\vec{F}^e$\\
+Stress: $\sigma^e=\dfrac{E}{L^e}[-1\;1]\,\vec{u}^e_\text{local}$}
+\begin{emphbox}
+$\ma{K}^e=\dfrac{EA}{L^e}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$
+\end{emphbox}
+
+\textbf{Transformation to global 2-D} (bar at angle $\varphi$,
+$c=\cos\varphi$, $s=\sin\varphi$):
+\begin{emphbox}
+$\ma{K}^j_\text{glob}=\dfrac{EA}{L^j}
+\begin{pmatrix}c^2&cs&-c^2&-cs\\cs&s^2&-cs&-s^2\\-c^2&-cs&c^2&cs\\-cs&-s^2&cs&s^2\end{pmatrix}$
+\end{emphbox}
+DOF order: $[u^m_x,\,u^m_y,\,u^n_x,\,u^n_y]^T$, nodes $m,n$.
+
+\textbf{Angle from nodal coords} (no need to compute $\varphi$ explicitly):
+\begin{emphbox}
+$c=\dfrac{x^n_x-x^m_x}{L^j},\quad s=\dfrac{x^n_y-x^m_y}{L^j},\quad
+L^j=\sqrt{(\Delta x)^2+(\Delta y)^2}$
+\end{emphbox}
+
+\begin{cookbox}{Bar/Truss Assembly}
+\item Build connectivity: element $\to$ global node numbers
+\item Per element $j$: compute $c,s,L^j$; form $\ma{K}^j_\text{glob}$
+\item Scatter $\ma{K}^j_\text{glob}$ into $\ma{K}$ at DOF positions
+\item Apply Dirichlet BCs (delete rows/cols)
+\item Solve $\ma{K}\vec{u}=\vec{F}$; recover $\sigma^j$
+\end{cookbox}
+
+
+% ---- Block C: Euler-Bernoulli Beam ----
+\subsection{Euler-Bernoulli Beam FEM Element}
+
+\noindent\parbox[t]{.44\linewidth}{\includegraphics[width=\linewidth]{img/ex5.1.png}}%
+\parbox[t]{.54\linewidth}{\textbf{DOFs/node}: deflection $w$ and slope $w'$ (4th-order ODE $\Rightarrow$ 4 DOFs/element):
+$\vec{u}^e=[w_1,\;w_1',\;w_2,\;w_2']^T$}
+
+\textbf{Element stiffness matrix} ($L=L^e$, stiffness $EI$):
+\begin{emphbox}
+$\ma{K}^e=\dfrac{EI}{L^3}
+\begin{pmatrix}12&6L&-12&6L\\6L&4L^2&-6L&2L^2\\-12&-6L&12&-6L\\6L&2L^2&-6L&4L^2\end{pmatrix}$
+\end{emphbox}
+
+\textbf{Consistent load vector} (uniform load $q_0$, length $L^e$):
+\begin{emphbox}
+$\vec{h}^e=\dfrac{q_0 L^e}{12}\begin{pmatrix}6\\L^e\\6\\-L^e\end{pmatrix}$
+\end{emphbox}
+
+\textbf{Stress recovery}: $\sigma_{xx}(x,z)=-Ez\,w''(x)\approx-Ez\,\ma{B}^e\vec{u}^e_F$
+
+\textbf{BCs}:
+\begin{tablebox}{p{0.32\columnwidth}p{0.62\columnwidth}}
+Clamped & $w=0$, $w'=0$ (Dirichlet on both DOFs) \\
+Simply supported & $w=0$, $M=EIw''=0$ ($w'$ free) \\
+Free end & no constraint; loads via $\vec{h}^e$ \\
+\end{tablebox}
+
+\begin{tablebox}{p{0.28\columnwidth}p{0.18\columnwidth}p{0.46\columnwidth}}
+ & \textbf{Bar} & \textbf{Euler-Bernoulli beam} \\
+ODE order & 2nd & 4th \\
+DOFs/node & 1 ($u$) & 2 ($w$, $w'$) \\
+DOFs/element & 2 & 4 \\
+\end{tablebox}
+
+
+% ---- Block D: Kirchhoff Plate ----
+\subsection{Kirchhoff--Love Plate Bending}
+
+\noindent\parbox[t]{.44\linewidth}{\includegraphics[width=\linewidth]{img/kirchoff}}%
+\parbox[t]{.54\linewidth}{\textbf{Assumptions} (thin plate, load $p$ in $z$):
+(1) $u_z\gg u_x,u_y$;
+(2) cross-sections remain plane;
+(3) cross-sections $\perp$ mid-surface (no shear; cf.\ Mindlin--Reissner).}
+
+\textbf{Governing equation} (biharmonic):
+\begin{emphbox}
+$\dfrac{p}{K}=\Delta^2 u_z=
+\dfrac{\partial^4 u_z}{\partial x^4}+2\dfrac{\partial^4 u_z}{\partial x^2\partial y^2}+\dfrac{\partial^4 u_z}{\partial y^4}$
+\end{emphbox}
+
+\textbf{Flexural rigidity}:
+\begin{emphbox}
+$K=\dfrac{Eh^3}{12(1-\nu^2)}$\quad ($\leftrightarrow$ beam: $EI=Ebh^3/12$)
+\end{emphbox}
+
+\textbf{Boundary conditions}:
+\begin{tablebox}{p{0.30\columnwidth}p{0.64\columnwidth}}
+Simply supported & $u_z=0$, $m_{xy}=m_{yx}=0$ \\
+Clamped & $u_z=0$, $\partial u_z/\partial n=0$ \\
+Free & all reactions zero \\
+\end{tablebox}
+
+\textbf{Mindlin--Reissner} (thick plate): cross-sections plane but \emph{not}
+$\perp$ mid-surface $\Rightarrow$ adds shear deformation DOF. Use when
+plate thickness $\not\ll$ lateral dimensions.

@@ -1,0 +1,208 @@
+% ============================================================
+\section{ODE Classification \& Solution Strategies}
+% ============================================================
+
+\begin{sectionbox}
+\subsection{Classification Criteria}
+
+\begin{tablebox}{p{0.22\columnwidth}p{0.74\columnwidth}}
+\textbf{Order} & Highest derivative present: $\dot{y}$ $\Rightarrow$ 1st, $\ddot{y}$ $\Rightarrow$ 2nd, \ldots \\
+\textbf{Linear} & $y$ and all its derivatives appear \emph{only} to the first power and are not multiplied together. \\
+\textbf{Nonlinear} & Any power $>1$, product of $y$/$\dot{y}$/\ldots, or transcendental function of $y$ (e.g.\ $\sin y$, $e^y$). \\
+\textbf{Homog.} & RHS $= 0$: $\;a_n y^{(n)} + \cdots + a_0 y = 0$ \\
+\textbf{Inhomog.} & RHS $\neq 0$: $\;a_n y^{(n)} + \cdots + a_0 y = f(t)$ \\
+\textbf{Autonomous} & $f$ does \emph{not} depend explicitly on $t$: $\dot{y}=f(y)$ \\
+\end{tablebox}
+
+\textbf{Quick test – linear?} Every term containing $y$ or its derivatives must be degree 1 and not multiplied together.
+
+\begin{tablebox}{p{0.45\columnwidth}|p{0.45\columnwidth}}
+\textbf{Linear} & \textbf{Nonlinear} \\\hline
+$\dot{y}+3y=0$ & $\dot{y}+y^2=0$ \quad ($y^2$) \\
+$\ddot{y}+\omega_0^2 y=F_0\cos t$ & $\ddot{y}+\omega_0^2\sin y=0$ \quad ($\sin y$) \\
+$t\,\dot{y}+y=t^2$ & $\dot{y}\cdot y = 1$ \quad (product $\dot{y}y$) \\
+$\ddot{y}+2\delta\dot{y}+\omega_0^2 y=0$ & $\ddot{y}+\dot{y}^2+y=0$ \quad ($\dot{y}^2$) \\
+\end{tablebox}
+\textit{Note: coefficients may depend on $t$ and the ODE is still linear.}
+
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Worked Example: ẏ + y² = 0, y(0) = 1}
+\begin{tabular}{@{}ll@{}}
+Order:      & 1st (only $\dot{y}$) \\
+Linearity:  & \textbf{Nonlinear} ($y^2$) \\
+Homogeneity:& \textbf{Homogeneous} (RHS $=0$) \\
+Autonomous: & Yes ($f$ depends only on $y$) \\
+\end{tabular}
+
+\textbf{Solve by separation of variables:}
+$\dot{y}=-y^2 \;\Rightarrow\; \dfrac{dy}{y^2}=-\,dt \;\Rightarrow\; -\dfrac{1}{y}=-t+C$
+
+Apply $y(0)=1$: $C=-1$, so
+\begin{emphbox}
+$y(t)=\dfrac{1}{t+1}$
+\end{emphbox}
+Valid for $t>-1$ (blows up as $t\to-1$).
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Numerical Methods — Setup (do this first)}
+
+Any ODE must be rewritten as $\dot{\boldsymbol{x}} = f(t, \boldsymbol{x})$ before applying a numerical method.
+
+\textbf{2\textsuperscript{nd}-order $\to$ state vector:} let $x_1 = y$, $x_2 = \dot{y}$, then solve for $\ddot{y}$:
+
+\textit{Example:} $m\ddot{y}+d\dot{y}+cy=0 \;\Rightarrow\; \ddot{y}=-\tfrac{c}{m}y-\tfrac{d}{m}\dot{y}$
+\[
+\dot{\boldsymbol{x}} = f(t,\boldsymbol{x}) = \begin{bmatrix}x_2\\[2pt]-\tfrac{c}{m}x_1-\tfrac{d}{m}x_2\end{bmatrix}, \qquad \boldsymbol{x}(t_0)=\begin{bmatrix}y_0\\\dot{y}_0\end{bmatrix}
+\]
+Choose step size $h$ and start iterating from $i=0$.
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Forward Euler — Recipe}
+\textbf{Given} $\boldsymbol{x}_i$, $t_i$: \quad compute next step:
+\begin{emphbox}
+$\boldsymbol{x}_{i+1} = \boldsymbol{x}_i + h\cdot f(t_i,\, \boldsymbol{x}_i)$, \quad $t_{i+1}=t_i+h$
+\end{emphbox}
+\textit{Concretely for the example above:}
+\[
+\begin{bmatrix}x_1\\x_2\end{bmatrix}_{i+1}
+=\begin{bmatrix}x_1\\x_2\end{bmatrix}_{i}
++h\begin{bmatrix}x_{2,i}\\-\tfrac{c}{m}x_{1,i}-\tfrac{d}{m}x_{2,i}\end{bmatrix}
+\]
+Repeat until $t_i = t_{\text{end}}$. \quad Error grows with $h$ — halve $h$ if result looks wrong.
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Runge-Kutta 4 (RK4) — Recipe}
+\textbf{Given} $\boldsymbol{x}_i$, $t_i$: compute four intermediate values, then update.
+
+\textbf{Step 1 — four $k$ values} (plug into your $f$ each time):
+\begin{align*}
+k_1 &= f(t_i,\; \boldsymbol{x}_i) \\
+k_2 &= f\!\left(t_i+\tfrac{h}{2},\; \boldsymbol{x}_i+\tfrac{h}{2}k_1\right) \\
+k_3 &= f\!\left(t_i+\tfrac{h}{2},\; \boldsymbol{x}_i+\tfrac{h}{2}k_2\right) \\
+k_4 &= f\!\left(t_i+h,\; \boldsymbol{x}_i+h\,k_3\right)
+\end{align*}
+
+\textbf{Step 2 — update:}
+\begin{emphbox}
+$\boldsymbol{x}_{i+1} = \boldsymbol{x}_i + \dfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$, \quad $t_{i+1}=t_i+h$
+\end{emphbox}
+Repeat from Step 1 with the new $\boldsymbol{x}_{i+1}$, $t_{i+1}$.
+
+\begin{tablebox}{p{0.15\columnwidth}p{0.35\columnwidth}p{0.15\columnwidth}p{0.25\columnwidth}}
+ & \textbf{Euler} & & \textbf{RK4} \\\hline
+Error & $\propto h$ per step & Error & $\propto h^4$ per step \\
+Evals & 1 per step & Evals & 4 per step \\
+\end{tablebox}
+
+\textbf{Butcher tableau} (general compact notation for any method):
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|cccc}
+0   & 0   &     &     &   \\
+1/2 & 1/2 & 0   &     &   \\
+1/2 & 0   & 1/2 & 0   &   \\
+1   & 0   & 0   & 1   & 0 \\\hline
+    & \!1/6\! & \!1/3\! & \!1/3\! & \!1/6\!
+\end{array}
+\; \leftarrow \text{RK4}
+\]
+Rows = the four $k$ values; bottom row = weights $(\tfrac{1}{6},\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{6})$; left column = time offsets $(0,\tfrac{1}{2},\tfrac{1}{2},1)\cdot h$.
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Standard 1\textsuperscript{st}-Order Forms \& Methods}
+
+\begin{tablebox}{p{0.28\columnwidth}p{0.66\columnwidth}}
+\textbf{Form} & \textbf{Method} \\\hline
+$\dot{y}=f(y)\,g(t)$ & \textbf{Separable:} $\displaystyle\int\!\frac{dy}{f(y)}=\int g(t)\,dt$ \\[2pt]
+$\dot{y}+p(t)\,y=q(t)$ & \textbf{Linear:} integrating factor $\mu=e^{\int p\,dt}$; solution $y=\frac{1}{\mu}\!\int\!\mu\,q\,dt$ \\[2pt]
+$\dot{y}+p(t)\,y=q(t)\,y^n$ & \textbf{Bernoulli:} substitute $v=y^{1-n}$ $\to$ linear in $v$ \\[2pt]
+$M\,dx+N\,dy=0$, $M_y=N_x$ & \textbf{Exact:} potential $F$: $F_x=M$, $F_y=N$ \\[2pt]
+$\dot{y}=f\!\left(\tfrac{y}{t}\right)$ & \textbf{Homogeneous type:} substitute $v=y/t$ \\
+\end{tablebox}
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Standard 2\textsuperscript{nd}-Order Linear ODE}
+
+General form: $\ddot{y}+2\delta\,\dot{y}+\omega_0^2\,y=f(t)$
+
+\textbf{Homogeneous solution} (characteristic equation $\lambda^2+2\delta\lambda+\omega_0^2=0$):
+
+\begin{tablebox}{p{0.26\columnwidth}p{0.68\columnwidth}}
+$\delta^2<\omega_0^2$ & \textbf{Underdamped:} $y_h=e^{-\delta t}(C_1\cos\omega_d t+C_2\sin\omega_d t)$, $\omega_d=\sqrt{\omega_0^2-\delta^2}$ \\[2pt]
+$\delta^2=\omega_0^2$ & \textbf{Critically damped:} $y_h=(C_1+C_2 t)e^{-\delta t}$ \\[2pt]
+$\delta^2>\omega_0^2$ & \textbf{Overdamped:} $y_h=C_1 e^{\lambda_1 t}+C_2 e^{\lambda_2 t}$ \\
+\end{tablebox}
+
+\textbf{Particular solution} (method of undetermined coefficients):
+
+\begin{tablebox}{ll}
+$f(t)=A$ & $y_p=K$ \\
+$f(t)=At^n$ & $y_p=K_n t^n+\cdots+K_0$ \\
+$f(t)=Ae^{\alpha t}$ & $y_p=Ke^{\alpha t}$ (if $\alpha\neq\lambda_{1,2}$) \\
+$f(t)=A\cos\Omega t$ or $A\sin\Omega t$ & $y_p=K_1\cos\Omega t+K_2\sin\Omega t$ \\
+\end{tablebox}
+
+\textbf{General solution:} $y=y_h+y_p$ (apply ICs to the full sum).
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Backward (Implicit) Euler}
+
+\textbf{Given} $\boldsymbol{x}_i$, $t_i$: slope evaluated at the \emph{next} (unknown) step:
+\begin{emphbox}
+$\boldsymbol{x}_{i+1}=\boldsymbol{x}_i+h\cdot f(t_{i+1},\boldsymbol{x}_{i+1})$,\quad $t_{i+1}=t_i+h$
+\end{emphbox}
+$\Rightarrow$ Must solve for $\boldsymbol{x}_{i+1}$ (linear system for linear ODEs; iterative for nonlinear).
+
+\textit{1-mass oscillator example:} From $\dot{\boldsymbol{x}}=\ma{A}\boldsymbol{x}$ $\Rightarrow$ solve $(\ma{E}-h\ma{A})\boldsymbol{x}_{i+1}=\boldsymbol{x}_i$.
+
+\begin{tablebox}{lll}
+ & \textbf{Euler Forward} & \textbf{Euler Backward}\\\hline
+Type & explicit & implicit\\
+Stability & small $h$ required & large $h$ stable\\
+Energy drift & amplitude grows & numerical damping\\
+Cost & cheap & solve system per step\\
+Order & $p=1$ ($\tau\sim h$) & $p=1$ ($\tau\sim h$)\\
+\end{tablebox}
+Euler Backward is physically more realistic but slower; RK4 preferred for accuracy.
+\end{sectionbox}
+
+\begin{sectionbox}
+\subsection{Numerical Error Analysis}
+
+\textbf{Method function} (approximation of difference quotient):
+$\phi(t,x,h)=\dfrac{\eta_{i+1}-\eta_i}{h}\approx\dfrac{\tilde{x}(t_{i+1})-\tilde{x}(t_i)}{h}$
+
+\textbf{Local truncation error:}
+$\tau(t,x,h):=\Delta(t,x,h)-\phi(t,x,h)$\quad ($\Delta$ = exact increment)
+
+\textbf{Consistent} if $\lim_{h\to 0}\tau=0$, i.e.\ $\lim_{h\to 0}\phi(t,x,h)=f(t,x)$
+
+\textbf{Total error} $\Delta x(t,h)=\tilde{x}(t,h)-x(t)$:
+\begin{emphbox}
+$\Delta x=\underbrace{r(t,h)}_{\text{rounding}}+\underbrace{e(t,h)}_{\text{global disc.}}$
+\end{emphbox}
+
+\begin{tablebox}{p{0.20\columnwidth}p{0.76\columnwidth}}
+Rounding $r$ & $\sim n=\tfrac{t-t_0}{h}\sim\tfrac{1}{h}$: grows as $h\to0$ $\Rightarrow$ prefer large $h$\\
+Global disc.\ $e$ & $\sim h^p$ (order $p$): grows as $h\to\infty$ $\Rightarrow$ prefer small $h$\\
+\end{tablebox}
+
+Method of order $p$: local error $\tau\sim\mathcal{O}(h^p)$; global error $e\sim\mathcal{O}(h^p)$.
+
+\textbf{Convergent} if $\lim_{h\to0}e(t)=0$ (with $h=\tfrac{t-t_0}{n}$, $n\to\infty$).
+
+\textbf{Stability:}
+\begin{itemize}\itemsep0pt
+  \item Euler Forward: unstable for undamped systems at any $h$; stable only for small $h$
+  \item Euler Backward: unconditionally stable (large stability region)
+  \item Implicit methods generally have better stability than explicit ones
+\end{itemize}
+\end{sectionbox}
